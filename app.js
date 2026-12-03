@@ -481,6 +481,10 @@ function selectFicha(key, cardUid) {
 function renderFichaCards() {
   const box = document.getElementById('ficha-cards');
   box.innerHTML = '';
+  const nf = familyFichas().length;
+  box.classList.toggle('many', nf > 4 && nf <= 6);
+  box.classList.toggle('grid', nf > 6);
+  box.parentElement.classList.toggle('has-grid', nf > 6);
   familyFichas().forEach((k) => {
     const f = FICHAS[k];
     const b = document.createElement('button');
@@ -848,7 +852,7 @@ function showDone(g) {
       const w = g.ficha.palabras[i - 1].palabra;
       c.appendChild(pictoElement(w, true));
       const s = document.createElement('span');
-      s.className = 'w';
+      s.className = 'w' + (w.replace(' ', '').length > 6 ? ' long' : '');
       s.textContent = w;
       c.appendChild(s);
     }

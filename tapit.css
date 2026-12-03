@@ -420,3 +420,17 @@ body.portrait:not([data-screen="login"]) .rotate-overlay { display: flex; }
 .ficha-card-text { padding: 7px 10px 9px; display: flex; flex-direction: column; gap: 1px; }
 .ficha-card-text b { font-family: var(--titulos); font-weight: 600; font-size: 18px; line-height: 1; }
 .ficha-card-text small { font-size: 12px; font-weight: 800; color: #4B5694; line-height: 1.2; }
+.ficha-cards { width: 800px; }
+.ficha-card { flex: 1 1 0; width: auto; max-width: 172px; min-width: 0; }
+.ficha-cards.many .ficha-card img { height: 96px; }
+.ficha-cards.many .ficha-card-text small { font-size: 11px; }
+/* 7 o más fichas: dos filas de 4 */
+.ficha-cards.grid { display: grid; grid-template-columns: repeat(4, 178px); gap: 10px 12px; justify-content: center; }
+.ficha-cards.grid .ficha-card { max-width: none; width: 178px; flex-direction: row; align-items: stretch; height: 104px; }
+.ficha-cards.grid .ficha-card img { width: 78px; height: 104px; flex: 0 0 78px; }
+.ficha-cards.grid .ficha-card-text { padding: 8px 8px; justify-content: center; }
+.ficha-cards.grid .ficha-card-text small { font-size: 11px; }
+#screen-setup .setup-col.has-grid { top: 84px; gap: 12px; }
+.done-chip .w.long { font-size: 12.5px; }
+.done-chip .w { overflow-wrap: normal; }
+#screen-setup .setup-col.has-grid { top: 96px; gap: 8px; }

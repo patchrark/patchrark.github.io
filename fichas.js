@@ -28,6 +28,26 @@ const FICHAS = {
       { palabra: 'PELUCHE', numero: 'PELUCHES', genero: null, absurdo: 'SOL' }
     ]
   },
+  L5: {
+    tipo: 'oracion', imagen: 'Una bombera apagando el fuego de un carro',
+    palabras: [
+      { palabra: 'LA', numero: 'LAS', genero: 'EL', absurdo: null },
+      { palabra: 'BOMBERA', numero: 'BOMBERAS', genero: 'BOMBERO', absurdo: 'PAYASO' },
+      { palabra: 'APAGA', numero: 'APAGAN', genero: null, absurdo: 'COME' },
+      { palabra: 'EL', numero: 'LOS', genero: 'LA', absurdo: null },
+      { palabra: 'FUEGO', numero: 'FUEGOS', genero: null, absurdo: 'HELADO' }
+    ]
+  },
+  L6: {
+    tipo: 'oracion', imagen: 'Pingüinos caminando sobre la nieve',
+    palabras: [
+      { palabra: 'LOS', numero: 'EL', genero: 'LAS', absurdo: null },
+      { palabra: 'PINGÜINOS', numero: 'PINGÜINO', genero: null, absurdo: 'ELEFANTES' },
+      { palabra: 'CAMINAN', numero: 'CAMINA', genero: null, absurdo: 'COCINAN' },
+      { palabra: 'SOBRE LA', numero: 'SOBRE LAS', genero: 'SOBRE EL', absurdo: null },
+      { palabra: 'NIEVE', numero: null, genero: null, absurdo: 'SOPA' }
+    ]
+  },
   S1: {
     tipo: 'historia', titulo: "La plantita", imagenes: 'S1',
     vinetas: [
@@ -54,32 +74,32 @@ const FICHAS = {
     tipo: 'historia', titulo: "El globo", imagenes: 'S3',
     vinetas: [
       { texto: "El niño recibe un globo rojo.", mal: null },
-      { texto: "El niño suelta la cuerda para aplaudir.", mal: "La abuela le amarra el globo a la muñeca." },
-      { texto: "El globo se va volando.", mal: "El globo se queda en su mano." },
+      { texto: "El niño suelta la cuerda para aplaudir.", mal: "El niño se enoja y no suelta el globo." },
+      { texto: "El globo se va volando.", mal: "El globo se cae al suelo." },
       { texto: "El niño llora mirando el cielo.", mal: "El niño se ríe y baila." },
       { texto: "La abuela le amarra otro globo a la muñeca.", mal: "La abuela le da una escoba." },
       { texto: "El niño camina feliz con su globo.", mal: null }
     ]
   },
   S4: {
-    tipo: 'historia', titulo: "Día de lluvia", imagenes: 'S4',
+    tipo: 'historia', titulo: "Lavarse las manos", imagenes: 'S4',
     vinetas: [
-      { texto: "Aparecen nubes grises.", mal: null },
-      { texto: "Empieza a llover.", mal: "Sale un sol muy fuerte." },
-      { texto: "La niña se moja y tiene frío.", mal: "La niña toma un helado seca." },
-      { texto: "Se pone botas y un impermeable.", mal: "Se pone un traje de baño." },
-      { texto: "Salta en los charcos con sus botas.", mal: "Se mete a la cama con las botas." },
-      { texto: "La niña sonríe bajo el arcoíris.", mal: null }
+      { texto: "El niño juega con tierra.", mal: null },
+      { texto: "El niño mira sus manos sucias.", mal: "El niño se come una galleta con las manos sucias." },
+      { texto: "El niño abre el caño del lavadero.", mal: "El niño se limpia las manos en el polo." },
+      { texto: "El niño se echa jabón en las manos.", mal: "El niño se echa jabón en el pelo." },
+      { texto: "El niño se seca las manos con la toalla.", mal: "El niño salpica agua por todo el baño." },
+      { texto: "El niño muestra sus manos limpias para comer.", mal: null }
     ]
-  },
+  }
 };
 FICHAS.L3 = FICHAS.S1;   // L3 = La plantita
 FICHAS.L4 = FICHAS.S2;   // L4 = La leche derramada
 
 // Fichas de cada familia (por código de familia)
 const FAMILIAS = {
-  FAM1: ['L1', 'L2', 'L3', 'L4'],   // Salvador (por ahora las mismas fichas que Leonardo)
-  FAM2: ['L1', 'L2', 'L3', 'L4']    // Leonardo
+  FAM1: ['L1', 'L2', 'L3', 'L4', 'S3', 'S4', 'L5', 'L6'],   // Salvador
+  FAM2: ['L1', 'L2', 'L3', 'L4', 'S3', 'S4', 'L5', 'L6']    // Leonardo
 };
 
 function fichaTexto(key) {
@@ -95,5 +115,9 @@ const PICTOS = { 'MAMÁ': 2458, 'PAPÁ': 31146 };
 const PICTOS_BUSCAR = {
   'SE CEPILLA': 'cepillarse los dientes', 'SE CEPILLAN': 'cepillarse los dientes', 'SE PEINA': 'peinarse',
   'DIENTES': 'dientes', 'DIENTE': 'diente', 'MAMÁS': 'madres', 'BEBÉS': 'bebés', 'PELUCHES': 'peluche',
-  'EL': 'el', 'LA': 'la', 'LOS': 'los', 'LAS': 'las'
+  'EL': 'el', 'LA': 'la', 'LOS': 'los', 'LAS': 'las',
+  'SOBRE LA': 'sobre', 'SOBRE LAS': 'sobre', 'SOBRE EL': 'sobre', 'PINGÜINOS': 'pingüino', 'PINGÜINO': 'pingüino',
+  'ELEFANTES': 'elefante', 'CAMINAN': 'caminar', 'CAMINA': 'caminar', 'COCINAN': 'cocinar', 'NIEVE': 'nieve', 'SOPA': 'sopa',
+  'BOMBERA': 'bombera', 'BOMBERAS': 'bombera', 'BOMBERO': 'bombero', 'PAYASO': 'payaso', 'APAGA': 'apagar',
+  'APAGAN': 'apagar', 'COME': 'comer', 'FUEGO': 'fuego', 'FUEGOS': 'fuego', 'HELADO': 'helado'
 };
