@@ -348,6 +348,7 @@ function askLogout() {
 }
 
 function logout() {
+  areaElegida = null;
   stopSpeaking();
   abandonGame(false);
   pendingCard = null;
@@ -494,42 +495,60 @@ function selectFicha(key, cardUid) {
 }
 
 const GRUPOS_FICHAS = [
-  { tipo: 'oracion', titulo: 'Morfosintaxis', sub: 'Oraciones · número y género' },
-  { tipo: 'historia', titulo: 'Pragmática', sub: 'Historias · ¿qué pasa después?' }
+  { tipo: 'oracion', titulo: 'Morfosintaxis', sub: 'Oraciones · número y género', color: 'coral', muestra: ['LA', 'MAMÁ', 'SE CEPILLA'] },
+  { tipo: 'historia', titulo: 'Pragmática', sub: 'Historias · ¿qué pasa después?', color: 'mint', muestra: ['1', '2', '3'] }
 ];
+let areaElegida = null;   // tipo de ficha elegido en la pantalla previa (null = elegir área)
+
+function elegirArea(tipo) {
+  areaElegida = tipo;
+  renderFichaCards();
+}
 
 function renderFichaCards() {
+  const grupo = GRUPOS_FICHAS.find((g) => g.tipo === areaElegida);
+  const areas = document.getElementById('area-cards');
   const box = document.getElementById('ficha-cards');
+  areas.hidden = Boolean(grupo);
+  box.hidden = !grupo;
+  document.getElementById('btn-area-back').hidden = !grupo;
+  document.getElementById('setup-title').textContent = grupo ? grupo.titulo : '¿Qué quieres practicar hoy?';
+  document.getElementById('setup-sub').textContent = grupo ? 'Baja todas las tapas y elige la ficha' : 'Elige un área';
+  areas.innerHTML = '';
   box.innerHTML = '';
-  GRUPOS_FICHAS.forEach((g) => {
-    const keys = familyFichas().filter((k) => FICHAS[k] && FICHAS[k].tipo === g.tipo);
-    if (!keys.length) return;
-    const sec = document.createElement('section');
-    sec.className = 'ficha-group';
-    sec.innerHTML = '<h2>' + g.titulo + ' <small>' + g.sub + '</small></h2>';
-    const list = document.createElement('div');
-    list.className = 'ficha-cards grid';
-    keys.forEach((k) => {
-      const f = FICHAS[k];
+  if (!grupo) {
+    GRUPOS_FICHAS.forEach((g) => {
+      const n = familyFichas().filter((k) => FICHAS[k] && FICHAS[k].tipo === g.tipo).length;
+      if (!n) return;
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'ficha-card';
-      const img = document.createElement('img');
-      img.alt = '';
-      img.src = 'img/fichas/' + k + '.jpg';
-      img.onerror = () => { img.remove(); };
-      const t = document.createElement('span');
-      t.className = 'ficha-card-text';
-      t.innerHTML = '<b>' + k + '</b>';
-      const s = document.createElement('small');
-      s.textContent = f.tipo === 'historia' ? f.titulo : fichaTexto(k);
-      t.appendChild(s);
-      b.append(img, t);
-      b.addEventListener('click', () => selectFicha(k, null));
-      list.appendChild(b);
+      b.className = 'area-card ' + g.color;
+      b.innerHTML = '<span class="area-muestra">' + g.muestra.map((m) => '<i>' + m + '</i>').join('') + '</span>' +
+        '<span class="mode-title">' + g.titulo + '</span><span class="mode-sub">' + g.sub + '</span>' +
+        '<span class="area-count">' + n + ' fichas</span>';
+      b.addEventListener('click', () => elegirArea(g.tipo));
+      areas.appendChild(b);
     });
-    sec.appendChild(list);
-    box.appendChild(sec);
+    return;
+  }
+  familyFichas().filter((k) => FICHAS[k] && FICHAS[k].tipo === grupo.tipo).forEach((k) => {
+    const f = FICHAS[k];
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ficha-card';
+    const img = document.createElement('img');
+    img.alt = '';
+    img.src = 'img/fichas/' + k + '.jpg';
+    img.onerror = () => { img.remove(); };
+    const t = document.createElement('span');
+    t.className = 'ficha-card-text';
+    t.innerHTML = '<b>' + k + '</b>';
+    const s = document.createElement('small');
+    s.textContent = f.tipo === 'historia' ? f.titulo : fichaTexto(k);
+    t.appendChild(s);
+    b.append(img, t);
+    b.addEventListener('click', () => selectFicha(k, null));
+    box.appendChild(b);
   });
 }
 
@@ -1022,6 +1041,7 @@ function initApp() {
   document.getElementById('btn-pause').addEventListener('click', askPause);
   document.getElementById('btn-listen').addEventListener('click', () => { if (game) speak(textoCompleto(game.ficha)); });
   document.getElementById('btn-next').addEventListener('click', goToSetup);
+  document.getElementById('btn-area-back').addEventListener('click', () => elegirArea(null));
 
   const saved = loadFamilySession();
   if (saved) {

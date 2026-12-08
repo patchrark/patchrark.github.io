@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="tapit.css?v=20261208p">
+  <link rel="stylesheet" href="tapit.css?v=20261208r">
 </head>
 <body data-screen="login">
 
@@ -98,9 +98,15 @@
     </div>
     <div class="adult-tag">Para el adulto</div>
     <div class="setup-col">
-      <div class="ribbon navy">¿Qué quieres practicar hoy?</div>
-      <p class="setup-sub">Baja todas las tapas y elige la ficha</p>
-      <div class="ficha-groups" id="ficha-cards"></div>
+      <div class="setup-head">
+        <button type="button" class="icon-btn navy-soft" id="btn-area-back" aria-label="Volver" hidden>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E2A78" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <div class="ribbon navy" id="setup-title">¿Qué quieres practicar hoy?</div>
+      </div>
+      <p class="setup-sub" id="setup-sub">Elige un área</p>
+      <div class="area-cards" id="area-cards"></div>
+      <div class="ficha-cards big" id="ficha-cards" hidden></div>
     </div>
     <div class="install-hint" id="install-hint">
       <span>Para usarla como app: toca <b>Compartir</b> y luego <b>Agregar a inicio</b>.</span>
@@ -273,6 +279,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-client.js?v=20261208p"></script>
 <script src="fichas.js?v=20261203"></script>
-<script src="app.js?v=20261208q"></script>
+<script src="app.js?v=20261208r"></script>
 </body>
 </html>
