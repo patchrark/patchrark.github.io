@@ -60,11 +60,13 @@ function unwrapRpcData(data) {
 }
 
 /**
- * Valida el código familiar mediante la función RPC `verify_family_code(p_code)`.
+ * Valida código y contraseña de la familia con la función RPC `verify_family_code(p_code, p_password)`.
+ * La contraseña se revisa en Supabase, nunca aquí.
  * @param {string} code
+ * @param {string} password
  * @returns {Promise<{ok: boolean, family_id?: string, family_label?: string, login_session_id?: string, error?: string}>}
  */
-async function verifyFamilyCode(code) {
+async function verifyFamilyCode(code, password) {
   if (!isSupabaseConfigured()) {
     return {
       ok: false,
@@ -82,14 +84,15 @@ async function verifyFamilyCode(code) {
 
   try {
     const { data, error } = await client.rpc('verify_family_code', {
-      p_code: code
+      p_code: code,
+      p_password: password
     });
 
     if (error) {
       console.warn('Error en verify_family_code:', error);
       return {
         ok: false,
-        error: 'No se pudo validar el código. Inténtalo de nuevo.'
+        error: 'No se pudo revisar el código. Inténtalo de nuevo.'
       };
     }
 
@@ -97,7 +100,7 @@ async function verifyFamilyCode(code) {
     if (!payload || payload.ok !== true) {
       return {
         ok: false,
-        error: 'Código incorrecto o inactivo. Verifica e inténtalo de nuevo.'
+        error: 'Código o contraseña incorrectos. Revisa e inténtalo de nuevo.'
       };
     }
 

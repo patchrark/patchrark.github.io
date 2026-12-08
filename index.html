@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="tapit.css?v=20261208c">
+  <link rel="stylesheet" href="tapit.css?v=20261208p">
 </head>
 <body data-screen="login">
 
@@ -34,14 +34,19 @@
     <div class="login-text" style="left:56px;top:0;width:330px;height:390px;">
       <div class="logo">TAP<span>it</span></div>
       <h1>¡Hola, familia!</h1>
-      <p>Escribe tu código para empezar a jugar con las fichas.</p>
+      <p>Escribe tu código y tu contraseña para empezar a jugar con las fichas.</p>
+      <div class="login-error" role="alert"></div>
     </div>
-    <div class="mascot" style="left:430px;top:28px;">
+    <div class="mascot" style="left:430px;top:6px;">
       <svg width="360" height="362" aria-hidden="true"><use href="#mascota-land"/></svg>
-      <form class="login-form" data-login style="top:178px;">
+      <form class="login-form" data-login style="top:166px;">
         <label>Código de familia</label>
-        <input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="FAM1" aria-label="Código de familia">
-        <div class="login-error" role="alert"></div>
+        <input type="text" name="code" autocomplete="username" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="FAM1" aria-label="Código de familia">
+        <label>Contraseña</label>
+        <div class="pass-wrap">
+          <input type="password" name="password" autocomplete="current-password" maxlength="40" placeholder="••••••" aria-label="Contraseña">
+          <button type="button" class="pass-eye" aria-label="Mostrar contraseña" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E2A78" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
         <button type="submit" class="btn-navy">¡Entrar! <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFC83D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
       </form>
     </div>
@@ -57,16 +62,21 @@
       <path d="M36 300 l4 9 l10 1 l-7 7 l2 10 l-9 -5 l-9 5 l2 -10 l-7 -7 l10 -1 z" fill="#FFFFFF" opacity="0.7"/>
       <ellipse cx="195" cy="900" rx="330" ry="230" fill="#3A55E6"/>
     </svg>
-    <div class="login-text center" style="left:32px;top:76px;width:326px;">
+    <div class="login-text center" style="left:32px;top:56px;width:326px;">
       <div class="logo">TAP<span>it</span></div>
       <h1 style="font-size:44px;">¡Hola, familia!</h1>
-      <p>Escribe tu código para empezar a jugar con las fichas.</p>
+      <p>Escribe tu código y tu contraseña para empezar a jugar con las fichas.</p>
     </div>
-    <div class="mascot" style="left:15px;top:360px;">
-      <svg width="360" height="430" aria-hidden="true"><use href="#mascota-port"/></svg>
+    <div class="mascot" style="left:15px;top:300px;">
+      <svg width="360" height="490" aria-hidden="true"><use href="#mascota-port"/></svg>
       <form class="login-form tall" data-login style="top:184px;">
         <label>Código de familia</label>
-        <input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="FAM1" aria-label="Código de familia">
+        <input type="text" name="code" autocomplete="username" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="FAM1" aria-label="Código de familia">
+        <label>Contraseña</label>
+        <div class="pass-wrap">
+          <input type="password" name="password" autocomplete="current-password" maxlength="40" placeholder="••••••" aria-label="Contraseña">
+          <button type="button" class="pass-eye" aria-label="Mostrar contraseña" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E2A78" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
         <div class="login-error" role="alert"></div>
         <button type="submit" class="btn-navy">¡Entrar! <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFC83D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
       </form>
@@ -232,9 +242,9 @@
   <defs>
     <g id="mascota-cara">
       <rect x="96" y="24" width="168" height="36" rx="18" fill="#1E2A78"/>
-      <rect class="tapa t1" x="114" y="34" width="38" height="14" rx="7" fill="#FF7A59"/>
-      <rect class="tapa t2" x="161" y="34" width="38" height="14" rx="7" fill="#FF7A59"/>
-      <rect class="tapa t3" x="208" y="34" width="38" height="14" rx="7" fill="#FF7A59"/>
+      <rect class="ojo-tapa t1" x="114" y="34" width="38" height="14" rx="7" fill="#FF7A59"/>
+      <rect class="ojo-tapa t2" x="161" y="34" width="38" height="14" rx="7" fill="#FF7A59"/>
+      <rect class="ojo-tapa t3" x="208" y="34" width="38" height="14" rx="7" fill="#FF7A59"/>
       <circle cx="140" cy="112" r="24" fill="#FFFFFF"/>
       <circle cx="220" cy="112" r="24" fill="#FFFFFF"/>
       <circle cx="146" cy="116" r="10" fill="#1E2A78"/>
@@ -252,17 +262,17 @@
       <ellipse cx="322" cy="268" rx="30" ry="22" fill="#FFC83D" stroke="#F2B21F" stroke-width="6"/>
     </g>
     <g id="mascota-port">
-      <rect x="34" y="46" width="292" height="380" rx="70" fill="#FFC83D" stroke="#F2B21F" stroke-width="6"/>
+      <rect x="34" y="46" width="292" height="440" rx="70" fill="#FFC83D" stroke="#F2B21F" stroke-width="6"/>
       <use href="#mascota-cara"/>
-      <ellipse cx="38" cy="276" rx="30" ry="22" fill="#FFC83D" stroke="#F2B21F" stroke-width="6"/>
-      <ellipse cx="322" cy="276" rx="30" ry="22" fill="#FFC83D" stroke="#F2B21F" stroke-width="6"/>
+      <ellipse cx="38" cy="300" rx="30" ry="22" fill="#FFC83D" stroke="#F2B21F" stroke-width="6"/>
+      <ellipse cx="322" cy="300" rx="30" ry="22" fill="#FFC83D" stroke="#F2B21F" stroke-width="6"/>
     </g>
   </defs>
 </svg>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-client.js?v=20261203"></script>
+<script src="supabase-client.js?v=20261208p"></script>
 <script src="fichas.js?v=20261203"></script>
-<script src="app.js?v=20261208d"></script>
+<script src="app.js?v=20261208p"></script>
 </body>
 </html>
