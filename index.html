@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="tapit.css?v=20261203">
+  <link rel="stylesheet" href="tapit.css?v=20261208">
 </head>
 <body data-screen="login">
 
@@ -76,7 +76,7 @@
 
 <!-- ======================= 2. PREPARAR (adulto, amarillo) ======================= -->
 <section class="screen screen-yellow" id="screen-setup">
-  <div class="stage stage-land">
+  <div class="stage stage-land stage-fluid">
     <div class="topbar">
       <div class="logo small dark">TAP<span>it</span></div>
       <div class="topbar-right">
@@ -100,7 +100,7 @@
 
 <!-- ======================= 3. ELEGIR JUEGO (adulto) ======================= -->
 <section class="screen screen-yellow" id="screen-mode">
-  <div class="stage stage-land">
+  <div class="stage stage-land stage-fluid">
     <button type="button" class="icon-btn navy-soft" id="btn-mode-back" aria-label="Volver" style="left:20px;top:18px;">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E2A78" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
     </button>
@@ -131,7 +131,7 @@
 
 <!-- ======================= 4. PISTAS (adulto) ======================= -->
 <section class="screen screen-yellow" id="screen-hints">
-  <div class="stage stage-land">
+  <div class="stage stage-land stage-fluid">
     <button type="button" class="icon-btn navy-soft" id="btn-hints-back" aria-label="Volver" style="left:20px;top:18px;">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E2A78" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
     </button>
@@ -147,7 +147,7 @@
 
 <!-- ======================= 5. JUEGO (niño, azul) ======================= -->
 <section class="screen screen-room" id="screen-activity">
-  <div class="stage stage-land">
+  <div class="stage stage-land stage-fluid">
     <svg class="deco room" width="844" height="390" aria-hidden="true">
       <rect x="-2000" y="292" width="5000" height="2000" fill="#7B8DF7"/>
       <path d="M60 292 v-150 q0 -60 60 -60 h40 q60 0 60 60 v150" fill="#9EADFF"/>
@@ -185,7 +185,7 @@
 
 <!-- ======================= 6. FINAL (niño) ======================= -->
 <section class="screen screen-room" id="screen-done">
-  <div class="stage stage-land">
+  <div class="stage stage-land stage-fluid">
     <svg class="deco room" width="844" height="390" aria-hidden="true">
       <rect x="-2000" y="292" width="5000" height="2000" fill="#7B8DF7"/>
       <rect x="660" y="96" width="120" height="84" rx="12" fill="none" stroke="#9EADFF" stroke-width="8"/>
@@ -216,15 +216,6 @@
 </section>
 
 <!-- ======================= AVISOS ======================= -->
-<div class="rotate-overlay" id="rotate-overlay">
-  <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">
-    <rect class="rot-phone" x="38" y="16" width="44" height="88" rx="10" fill="none" stroke="#FFFFFF" stroke-width="6"/>
-    <path d="M18 78 a46 46 0 0 1 8 -44" fill="none" stroke="#FFC83D" stroke-width="6" stroke-linecap="round"/>
-    <path d="M16 40 l10 -8 l4 12" fill="none" stroke="#FFC83D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  </svg>
-  <p>Gira el teléfono</p>
-</div>
-
 <div class="modal" id="modal" aria-hidden="true">
   <div class="modal-card">
     <h2 id="modal-title"></h2>
@@ -271,6 +262,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-client.js?v=20261203"></script>
 <script src="fichas.js?v=20261203"></script>
-<script src="app.js?v=20261203"></script>
+<script src="app.js?v=20261208"></script>
 </body>
 </html>
