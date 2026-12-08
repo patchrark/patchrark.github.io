@@ -482,31 +482,43 @@ function selectFicha(key, cardUid) {
   setupReady();
 }
 
+const GRUPOS_FICHAS = [
+  { tipo: 'oracion', titulo: 'Morfosintaxis', sub: 'Oraciones · número y género' },
+  { tipo: 'historia', titulo: 'Pragmática', sub: 'Historias · ¿qué pasa después?' }
+];
+
 function renderFichaCards() {
   const box = document.getElementById('ficha-cards');
   box.innerHTML = '';
-  const nf = familyFichas().length;
-  box.classList.toggle('many', nf > 4 && nf <= 6);
-  box.classList.toggle('grid', nf > 6);
-  box.parentElement.classList.toggle('has-grid', nf > 6);
-  familyFichas().forEach((k) => {
-    const f = FICHAS[k];
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'ficha-card';
-    const img = document.createElement('img');
-    img.alt = '';
-    img.src = 'img/fichas/' + k + '.jpg';
-    img.onerror = () => { img.remove(); };
-    const t = document.createElement('span');
-    t.className = 'ficha-card-text';
-    t.innerHTML = '<b>' + k + '</b>';
-    const s = document.createElement('small');
-    s.textContent = f.tipo === 'historia' ? f.titulo : fichaTexto(k);
-    t.appendChild(s);
-    b.append(img, t);
-    b.addEventListener('click', () => selectFicha(k, null));
-    box.appendChild(b);
+  GRUPOS_FICHAS.forEach((g) => {
+    const keys = familyFichas().filter((k) => FICHAS[k] && FICHAS[k].tipo === g.tipo);
+    if (!keys.length) return;
+    const sec = document.createElement('section');
+    sec.className = 'ficha-group';
+    sec.innerHTML = '<h2>' + g.titulo + ' <small>' + g.sub + '</small></h2>';
+    const list = document.createElement('div');
+    list.className = 'ficha-cards grid';
+    keys.forEach((k) => {
+      const f = FICHAS[k];
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ficha-card';
+      const img = document.createElement('img');
+      img.alt = '';
+      img.src = 'img/fichas/' + k + '.jpg';
+      img.onerror = () => { img.remove(); };
+      const t = document.createElement('span');
+      t.className = 'ficha-card-text';
+      t.innerHTML = '<b>' + k + '</b>';
+      const s = document.createElement('small');
+      s.textContent = f.tipo === 'historia' ? f.titulo : fichaTexto(k);
+      t.appendChild(s);
+      b.append(img, t);
+      b.addEventListener('click', () => selectFicha(k, null));
+      list.appendChild(b);
+    });
+    sec.appendChild(list);
+    box.appendChild(sec);
   });
 }
 
