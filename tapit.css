@@ -441,3 +441,25 @@ body.portrait .tapas.big .tapa { width: 60px; height: 68px; font-size: 28px; }
 body.portrait .done-card { left: 20px; top: 130px; width: calc(100% - 40px); }
 body.portrait .done-badge { left: auto; right: 14px; top: 70px; }
 body.portrait .done-text { left: 20px; right: 20px; top: 390px; width: auto; height: auto; align-items: center; text-align: center; }
+
+/* Elegir ficha: grupos Morfosintaxis y Pragmática */
+#screen-setup .setup-col { top: 88px; gap: 8px; padding-bottom: 24px; }
+#screen-setup .ribbon { height: 44px; font-size: 22px; padding: 0 26px; margin-bottom: 2px; }
+.ficha-groups { display: flex; gap: 20px; justify-content: center; width: 100%; max-width: 860px; margin-top: 4px; }
+.ficha-group { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.ficha-group h2 { font-family: var(--titulos); font-weight: 600; font-size: 20px; line-height: 1; color: var(--noche); text-align: left; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.ficha-group h2 small { font-family: var(--texto); font-size: 13px; font-weight: 800; color: #6B5300; }
+.ficha-group .ficha-cards.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
+body.portrait .ficha-groups { flex-direction: column; gap: 16px; }
+/* Teléfono horizontal (poca altura): todo más compacto para que quepan las dos filas */
+@media (max-height: 520px) {
+  body:not(.portrait) #screen-setup .adult-tag { top: 31px; }
+  body:not(.portrait) #screen-setup .setup-col { top: 62px; gap: 6px; }
+  body:not(.portrait) #screen-setup .ribbon { height: 38px; font-size: 19px; }
+  body:not(.portrait) #screen-setup .setup-sub { font-size: 13px; }
+  body:not(.portrait) .ficha-group h2 { font-size: 17px; }
+  body:not(.portrait) .ficha-group h2 small { font-size: 11px; }
+  body:not(.portrait) .ficha-group .ficha-cards.grid { gap: 8px 10px; }
+  body:not(.portrait) .ficha-group .ficha-card { height: 84px; }
+  body:not(.portrait) .ficha-group .ficha-card img { width: 64px; height: 84px; flex-basis: 64px; }
+}
