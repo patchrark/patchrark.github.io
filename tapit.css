@@ -475,3 +475,46 @@ body.portrait .ficha-groups { flex-direction: column; gap: 16px; }
   body:not(.portrait) .ficha-group .ficha-card { height: 84px; }
   body:not(.portrait) .ficha-group .ficha-card img { width: 64px; height: 84px; flex-basis: 64px; }
 }
+
+/* Elegir área (Morfosintaxis / Pragmática) y luego sus fichas */
+.setup-head { display: flex; align-items: center; justify-content: center; gap: 12px; max-width: 100%; }
+.setup-head .icon-btn { position: static; flex: none; width: 48px; height: 48px; border-radius: 24px; }
+.area-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; margin-top: 10px; }
+.area-card {
+  width: 300px; min-height: 220px; padding: 18px 16px; border: 8px solid #FFFFFF; border-radius: 30px;
+  box-shadow: 0 10px 0 rgba(30,42,120,0.25); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  color: var(--noche); transition: transform .12s;
+}
+.area-card.coral { background: #FFE9E2; }
+.area-card.mint { background: #E8F8F0; }
+.area-card:active { transform: translateY(8px); box-shadow: 0 2px 0 rgba(30,42,120,0.25); }
+.area-muestra { display: flex; gap: 6px; margin-bottom: 6px; }
+.area-muestra i { font-style: normal; font-family: var(--titulos); font-weight: 600; font-size: 15px; background: #FFFFFF; color: var(--noche); border-radius: 10px; padding: 6px 10px; box-shadow: 0 3px 0 rgba(30,42,120,0.18); }
+.mint .area-muestra i { min-width: 40px; height: 34px; display: flex; align-items: center; justify-content: center; }
+.area-count { margin-top: 4px; font-size: 13px; font-weight: 800; background: rgba(30,42,120,0.10); border-radius: 12px; padding: 3px 10px; }
+.ficha-cards.big { display: grid; grid-template-columns: repeat(4, minmax(0, 190px)); gap: 16px; justify-content: center; max-width: 860px; margin-top: 4px; }
+.ficha-cards.big .ficha-card { width: auto; max-width: none; min-width: 0; }
+.ficha-cards.big .ficha-card img { height: 150px; }
+.ficha-cards.big .ficha-card-text { padding: 8px 12px 12px; }
+.ficha-cards.big .ficha-card-text b { font-size: 22px; }
+.ficha-cards.big .ficha-card-text small { font-size: 13px; }
+body.portrait .ficha-cards.big { grid-template-columns: repeat(2, minmax(0, 220px)); }
+body.portrait .area-cards { flex-direction: column; align-items: center; gap: 24px; }
+body.portrait .area-card { width: min(340px, 100%); }
+@media (max-height: 520px) {
+  body:not(.portrait) .area-card { min-height: 190px; width: 280px; }
+  body:not(.portrait) .ficha-cards.big .ficha-card img { height: 120px; }
+}
+#screen-setup [hidden] { display: none !important; }
+.setup-head .ribbon { flex: none; }
+/* Tablet: tarjetas más grandes para aprovechar la pantalla (el texto no cambia de tamaño) */
+@media (min-width: 1000px) and (min-height: 700px), (min-width: 700px) and (min-height: 1000px) {
+  #screen-setup .setup-col { top: 120px; gap: 12px; }
+  .area-cards { gap: 40px; margin-top: 24px; }
+  .area-card { width: 400px; min-height: 320px; }
+  .area-muestra { margin-bottom: 14px; }
+  .ficha-cards.big { grid-template-columns: repeat(4, minmax(0, 240px)); gap: 22px; max-width: 1060px; margin-top: 16px; }
+  .ficha-cards.big .ficha-card img { height: 210px; }
+  body.portrait .ficha-cards.big { grid-template-columns: repeat(2, minmax(0, 320px)); }
+  body.portrait .ficha-cards.big .ficha-card img { height: 260px; }
+}
