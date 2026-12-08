@@ -129,9 +129,39 @@ if ('speechSynthesis' in window) {
   window.speechSynthesis.onvoiceschanged = pickVoice;
 }
 
+// Audios pregenerados con Edge TTS (audio/textos.json: frase -> archivo). Si falta uno, habla la voz del aparato.
+let frasesAudio = {};
+fetch('audio/textos.json?v=20261208e').then((r) => (r.ok ? r.json() : {})).then((j) => { frasesAudio = j; }).catch(() => {});
+const audioBuffers = {};
+let audioSource = null;
+let speakToken = 0;
+
 function speak(text, rate = 0.85) {
-  if (!('speechSynthesis' in window) || !text) return;
-  window.speechSynthesis.cancel();
+  if (!text) return;
+  stopSpeaking();
+  const file = frasesAudio[text];
+  if (!file) { speakDevice(text, rate); return; }
+  const token = speakToken;
+  if (!audioBuffers[file]) {
+    audioBuffers[file] = fetch('audio/' + file)
+      .then((r) => { if (!r.ok) throw new Error('sin audio'); return r.arrayBuffer(); })
+      .then((b) => new Promise((ok, ko) => getAudioContext().decodeAudioData(b, ok, ko)));
+  }
+  audioBuffers[file].then((buf) => {
+    if (token !== speakToken) return;
+    const ctx = getAudioContext();
+    audioSource = ctx.createBufferSource();
+    audioSource.buffer = buf;
+    audioSource.connect(ctx.destination);
+    audioSource.start();
+  }).catch(() => {
+    delete audioBuffers[file];
+    if (token === speakToken) speakDevice(text, rate);
+  });
+}
+
+function speakDevice(text, rate) {
+  if (!('speechSynthesis' in window)) return;
   const u = new SpeechSynthesisUtterance(text);
   u.lang = spanishVoice ? spanishVoice.lang : 'es-ES';
   if (spanishVoice) u.voice = spanishVoice;
@@ -141,6 +171,8 @@ function speak(text, rate = 0.85) {
 }
 
 function stopSpeaking() {
+  speakToken++;
+  if (audioSource) { try { audioSource.stop(); } catch (e) { /* ya terminó */ } audioSource = null; }
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 }
 
@@ -572,10 +604,6 @@ function renderTapas(id, estados) {
   }
 }
 
-function listaNumeros(nums) {
-  if (nums.length === 1) return String(nums[0]);
-  return nums.slice(0, -1).join(', ') + ' y ' + nums[nums.length - 1];
-}
 
 /* ===================================================================
    REGLAS DE LAS PISTAS
@@ -615,21 +643,6 @@ function planOracion(ficha, mode, ocultas) {
 
 function planHistoria(ficha, ocultas) {
   return ocultas.map((n) => ({ tapa: n, correcta: ficha.vinetas[n - 1].texto, distractor: ficha.vinetas[n - 1].mal, tipo: null }));
-}
-
-// Pregunta hablada: cada opción junto a su palabra compañera
-function preguntaOracion(ficha, step, a, b) {
-  const w = (i) => ficha.palabras[i - 1].palabra.toLowerCase();
-  const n = step.tapa; const A = a.toLowerCase(); const B = b.toLowerCase();
-  if (n === 1) return '¿Es ' + A + ' ' + w(2) + ' o ' + B + ' ' + w(2) + '?';
-  if (n === 2) return '¿Es ' + w(1) + ' ' + A + ' o ' + w(1) + ' ' + B + '?';
-  if (n === 3) return '¿' + cap(w(1) + ' ' + w(2)) + ' ' + A + ' o ' + w(1) + ' ' + w(2) + ' ' + B + '?';
-  if (n === 4) return '¿Es ' + A + ' ' + w(5) + ' o ' + B + ' ' + w(5) + '?';
-  return '¿Es ' + w(4) + ' ' + A + ' o ' + w(4) + ' ' + B + '?';
-}
-const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-function preguntaHistoria(a, b) {
-  return '¿Qué pasa después? ¿' + a.replace(/\.$/, '') + '? ¿O ' + b.charAt(0).toLowerCase() + b.slice(1).replace(/\.$/, '') + '?';
 }
 
 /* ===================================================================
@@ -842,11 +855,6 @@ function finishGame() {
   showDone(g);
 }
 
-function textoCompleto(ficha) {
-  if (ficha.tipo === 'historia') return ficha.vinetas.map((v) => v.texto).join(' ');
-  const t = ficha.palabras.map((p) => p.palabra).join(' ').toLowerCase();
-  return cap(t);
-}
 
 function showDone(g) {
   const chips = document.getElementById('done-chips');
