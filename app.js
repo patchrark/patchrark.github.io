@@ -1,7 +1,7 @@
 /* =====================================================================
    TAPit · app de la familia
    Flujo: código → (adulto) baja tapas y pon la ficha → ¿Número o Género? →
-   sube las pistas →
+   baja las pistas →
    3 tapas (2 opciones cada una) → ¡Ficha completa!
    Todo se registra en Supabase (supabase-client.js) y el aparato recibe
    las órdenes start / open n / finish.
@@ -679,9 +679,9 @@ function prepareGame(mode) {
   };
   const estados = {}; visibles.forEach((n) => { estados[n] = 'go'; });
   renderTapas('hints-tapas', estados);
-  document.getElementById('hints-title').textContent = 'Sube las tapas ' + listaNumeros(visibles);
+  document.getElementById('hints-title').textContent = 'Baja las tapas ' + listaNumeros(visibles);
   showScreen('hints');
-  speak('Sube las tapas ' + listaNumeros(visibles), 0.95);
+  speak('Baja las tapas ' + listaNumeros(visibles), 0.95);
 }
 
 function startGame() {
@@ -814,7 +814,7 @@ function showOpenOverlay(tapa) {
   game.plan.slice(0, game.step).forEach((p) => { estados[p.tapa] = 'open'; });
   estados[tapa] = 'go';
   renderTapas('open-tapas', estados);
-  document.getElementById('open-title').textContent = '¡Muy bien! Sube la tapa ' + tapa;
+  document.getElementById('open-title').textContent = '¡Muy bien! Baja la tapa ' + tapa;
   document.getElementById('open-overlay').classList.add('active');
 }
 
