@@ -518,3 +518,135 @@ body.portrait .area-card { width: min(340px, 100%); }
   body.portrait .ficha-cards.big { grid-template-columns: repeat(2, minmax(0, 320px)); }
   body.portrait .ficha-cards.big .ficha-card img { height: 260px; }
 }
+
+/* =====================================================================
+   Diseño para tablet (la pantalla principal de TAPit)
+   Idea: la caja TAPit es el objeto central. En las pantallas del adulto
+   se dibuja como el aparato real (caja azul noche con 5 tapas), y todo
+   lo demás crece para usar el espacio de la tablet.
+   ===================================================================== */
+/* Etiqueta del adulto: en frase normal, no en mayúsculas */
+.adult-tag { text-transform: none; letter-spacing: 0; font-size: 13px; height: 26px; padding: 0 12px; border-radius: 13px; }
+
+@media (min-width: 1000px) and (min-height: 700px), (min-width: 700px) and (min-height: 1000px) {
+  /* --- Cabecera común --- */
+  .topbar { left: 40px; right: 40px; top: 32px; height: 56px; }
+  .logo.small { font-size: 34px; }
+  .family-pill { height: 50px; font-size: 18px; padding: 0 20px 0 8px; border-radius: 25px; }
+  .family-initial { width: 36px; height: 36px; border-radius: 18px; font-size: 18px; }
+  .icon-btn { width: 56px; height: 56px; border-radius: 28px; }
+  .icon-btn svg { width: 26px; height: 26px; }
+  #btn-mode-back, #btn-hints-back { left: 40px !important; top: 32px !important; }
+  .adult-tag, #screen-mode .adult-tag, #screen-hints .adult-tag { top: 46px; left: 50%; transform: translateX(-50%); font-size: 15px; height: 30px; padding: 0 14px; border-radius: 15px; }
+  .ribbon { height: 64px; padding: 0 40px; font-size: 30px; border-radius: 16px; box-shadow: 0 6px 0 var(--azul-sombra); }
+  .ribbon.navy { box-shadow: 0 6px 0 var(--noche-sombra); }
+  #screen-setup .ribbon { height: 64px; font-size: 30px; padding: 0 40px; }
+  .setup-head .icon-btn { width: 56px; height: 56px; border-radius: 28px; }
+  .setup-sub { font-size: 19px; }
+
+  /* --- Elegir área / elegir juego: el mismo tipo de tarjeta, centradas en la pantalla --- */
+  #screen-setup .setup-col { top: 104px; gap: 14px; }
+  .area-cards { margin-top: 28px; gap: 40px; }
+  .area-card, .mode-card { width: 420px; min-height: 340px; height: auto; border-width: 10px; border-radius: 40px; gap: 10px; box-shadow: 0 12px 0 rgba(30,42,120,0.25); }
+  .mode-cards { top: calc(50% - 150px); gap: 40px; }
+  body.portrait .mode-cards { top: 210px; }
+  #screen-mode .ribbon-row { top: 104px !important; }
+  .mode-card svg { transform: scale(1.6); margin: 10px 0 26px; }
+  .mode-title { font-size: 42px; }
+  .mode-sub { font-size: 17px; }
+  .area-muestra { gap: 8px; margin-bottom: 18px; }
+  .area-muestra i { font-size: 20px; padding: 9px 14px; border-radius: 12px; }
+  .mint .area-muestra i { min-width: 54px; height: 46px; }
+  .area-count { font-size: 16px; padding: 5px 14px; border-radius: 15px; margin-top: 8px; }
+
+  /* --- Fichas: fotos grandes, texto legible --- */
+  .ficha-cards.big { margin-top: 24px; gap: 26px; }
+  .ficha-card { border-radius: 24px; box-shadow: 0 7px 0 rgba(30,42,120,0.25); }
+  .ficha-cards.big .ficha-card-text { padding: 12px 16px 16px; gap: 4px; }
+  .ficha-cards.big .ficha-card-text b { font-size: 26px; }
+  .ficha-cards.big .ficha-card-text small { font-size: 16px; }
+
+  /* --- Pistas: la caja TAPit dibujada como el aparato real --- */
+  #screen-hints .setup-col { top: calc(50% - 230px); gap: 14px; }
+  #screen-hints .setup-col h1 { font-size: 48px; }
+  #hints-tapas {
+    position: relative; margin: 54px 0 34px; padding: 26px 30px 30px; gap: 18px;
+    background: var(--noche); border-radius: 36px; box-shadow: 0 14px 0 var(--noche-sombra);
+    align-items: flex-start;
+  }
+  #hints-tapas::before { /* el visor de la caja, como en la mascota */
+    content: ''; position: absolute; left: 50%; top: -22px; width: 140px; height: 22px; transform: translateX(-50%);
+    background: var(--noche); border-radius: 14px 14px 0 0;
+  }
+  #hints-tapas .tapa, body.portrait #hints-tapas .tapa {
+    width: 110px; height: 120px; border-radius: 22px; font-size: 44px;
+    background: #2E3C99; color: #8D99D9; box-shadow: inset 0 -8px 0 rgba(0,0,0,0.25); border: none; transform: none;
+  }
+  #hints-tapas .tapa.go, body.portrait #hints-tapas .tapa.go {
+    background: var(--amarillo); color: var(--noche); box-shadow: inset 0 -8px 0 var(--amarillo-sombra);
+    animation: bajarTapa 1.2s ease-in-out infinite;
+  }
+  #hints-tapas .tapa.go::after { content: ''; position: absolute; top: -62px; left: 50%; margin-left: -20px; border: 20px solid transparent; border-top: 26px solid var(--noche); }
+  #screen-hints .btn-navy { width: 320px; height: 72px; font-size: 26px; border-radius: 20px; }
+
+  /* --- Aviso "Baja la tapa" durante el juego: la misma caja, en pequeño --- */
+  .adult-card { width: 620px; padding: 30px 34px 34px; gap: 22px; border-radius: 36px; }
+  .adult-card h2 { font-size: 38px; }
+  .adult-card .btn-navy { width: 280px; height: 66px; font-size: 24px; }
+  #open-tapas { padding: 18px 22px 22px; gap: 12px; background: var(--noche); border-radius: 28px; box-shadow: 0 10px 0 var(--noche-sombra); align-items: flex-start; }
+  #open-tapas .tapa { width: 80px; height: 88px; border-radius: 18px; font-size: 34px; background: #2E3C99; color: #8D99D9; border: none; transform: none; box-shadow: inset 0 -6px 0 rgba(0,0,0,0.25); }
+  #open-tapas .tapa.open::after { content: none; }
+  #open-tapas .tapa.open:not(.go) { background: var(--menta); color: #FFFFFF; box-shadow: inset 0 -6px 0 var(--menta-sombra); }
+  #open-tapas .tapa.go { background: var(--amarillo); color: var(--noche); box-shadow: inset 0 -6px 0 var(--amarillo-sombra); animation: bajarTapa 1.2s ease-in-out infinite; }
+
+  /* --- Juego del niño: opciones del tamaño de una mano --- */
+  .stars-pill { right: 32px; top: 28px; height: 58px; padding: 0 18px; border-radius: 29px; }
+  .stars-pill svg { width: 34px; height: 34px; }
+  #btn-pause { left: 32px !important; top: 28px !important; }
+  #screen-activity .ribbon-row { top: 28px !important; }
+  #activity-question, body.portrait #activity-question { font-size: 28px; }
+  .speak-btn { width: 48px; height: 48px; }
+  .option { width: 300px; height: 300px; border-width: 10px; border-radius: 40px; }
+  .option .word { font-size: 38px; }
+  .option .word.long { font-size: 30px; }
+  .option.story { width: 380px; height: 320px; }
+  .picto { width: 180px; height: 180px; }
+  .picto .ph { width: 150px; height: 150px; border-radius: 34px; font-size: 72px; }
+  .options { top: calc(var(--dy) - 40px); gap: 80px; }
+  .strip { height: 72px; padding: 0 12px; border-radius: 36px; gap: 10px; }
+  .chip { height: 50px; padding: 0 22px; border-radius: 25px; font-size: 24px; }
+  .chip.cover { width: 76px; }
+  .chip.ask { width: 88px; }
+  .strip-row { bottom: 32px !important; }
+  body.portrait .deco.room { top: calc(var(--fh) / 2 - 130px); bottom: auto; }
+  body.portrait .options { top: calc(var(--fh) / 2 - 190px); bottom: auto; gap: 48px; }
+  body.portrait .option { width: 280px; height: 280px; }
+  body.portrait .option.story { width: 340px; height: 300px; }
+
+  /* --- Final: todo centrado, la oración armada arriba y el botón grande --- */
+  .done-card, body.portrait .done-card {
+    left: calc(50% - 360px); top: calc(var(--fh) / 2 - 290px); width: 720px; height: 300px; padding: 26px; gap: 16px; border-radius: 40px;
+  }
+  .done-chip .w { font-size: 20px; }
+  .done-chip .w.long { font-size: 16px; }
+  .picto.sm { width: 76px; height: 76px; }
+  .picto.sm .ph { width: 64px; height: 64px; border-radius: 16px; font-size: 30px; }
+  .done-sentence { font-size: 30px; }
+  #btn-listen { width: 60px; height: 60px; border-radius: 30px; }
+  .done-badge, body.portrait .done-badge { left: calc(50% + 290px); right: auto; top: calc(var(--fh) / 2 - 340px); width: 110px; height: 110px; border-radius: 55px; font-size: 19px; }
+  .done-text, body.portrait .done-text {
+    left: 0; right: 0; width: auto; height: auto; top: calc(var(--fh) / 2 + 50px);
+    align-items: center; text-align: center; gap: 16px;
+  }
+  .done-text h1 { font-size: 56px; }
+  .done-text p { font-size: 20px; }
+  .btn-yellow { height: 72px; border-radius: 36px; padding: 0 36px; font-size: 26px; }
+
+  /* --- Inicio de sesión: la mascota crece con la pantalla --- */
+  #screen-login .stage-land { zoom: 1.35; }
+  #screen-login .stage-port { zoom: 1.3; }
+  /* la estrella ya no tapa "¡Hola, familia!" */
+  #screen-login .stage-land .deco path:nth-of-type(2) { transform: translate(-50px, 150px); }
+}
+@keyframes bajarTapa { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { #hints-tapas .tapa.go, #open-tapas .tapa.go { animation: none; } }
