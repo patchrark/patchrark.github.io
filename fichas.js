@@ -121,3 +121,29 @@ const PICTOS_BUSCAR = {
   'BOMBERA': 'bombera', 'BOMBERAS': 'bombera', 'BOMBERO': 'bombero', 'PAYASO': 'payaso', 'APAGA': 'apagar',
   'APAGAN': 'apagar', 'COME': 'comer', 'FUEGO': 'fuego', 'FUEGOS': 'fuego', 'HELADO': 'helado'
 };
+
+/* Frases que dice la app (también las usa audio/textos.js para generar los audios) */
+function listaNumeros(nums) {
+  if (nums.length === 1) return String(nums[0]);
+  return nums.slice(0, -1).join(', ') + ' y ' + nums[nums.length - 1];
+}
+
+function preguntaOracion(ficha, step, a, b) {
+  const w = (i) => ficha.palabras[i - 1].palabra.toLowerCase();
+  const n = step.tapa; const A = a.toLowerCase(); const B = b.toLowerCase();
+  if (n === 1) return '¿Es ' + A + ' ' + w(2) + ' o ' + B + ' ' + w(2) + '?';
+  if (n === 2) return '¿Es ' + w(1) + ' ' + A + ' o ' + w(1) + ' ' + B + '?';
+  if (n === 3) return '¿' + cap(w(1) + ' ' + w(2)) + ' ' + A + ' o ' + w(1) + ' ' + w(2) + ' ' + B + '?';
+  if (n === 4) return '¿Es ' + A + ' ' + w(5) + ' o ' + B + ' ' + w(5) + '?';
+  return '¿Es ' + w(4) + ' ' + A + ' o ' + w(4) + ' ' + B + '?';
+}
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+function preguntaHistoria(a, b) {
+  return '¿Qué pasa después? ¿' + a.replace(/\.$/, '') + '? ¿O ' + b.charAt(0).toLowerCase() + b.slice(1).replace(/\.$/, '') + '?';
+}
+
+function textoCompleto(ficha) {
+  if (ficha.tipo === 'historia') return ficha.vinetas.map((v) => v.texto).join(' ');
+  const t = ficha.palabras.map((p) => p.palabra).join(' ').toLowerCase();
+  return cap(t);
+}
