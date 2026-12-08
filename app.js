@@ -39,6 +39,13 @@ function fitStage() {
   const root = document.documentElement.style;
   root.setProperty('--s', Math.min(w / 844, h / 390).toFixed(4));
   root.setProperty('--sp', Math.min(w / 390, h / 844).toFixed(4));
+  // Pantallas de juego: el escenario llena la pantalla (mín. 844×390 horizontal, 390×760 vertical)
+  const sf = portrait ? Math.min(w / 390, h / 760) : Math.min(w / 844, h / 390);
+  const fh = h / sf;
+  root.setProperty('--sf', sf.toFixed(4));
+  root.setProperty('--fw', (w / sf).toFixed(1) + 'px');
+  root.setProperty('--fh', fh.toFixed(1) + 'px');
+  root.setProperty('--dy', portrait ? '0px' : ((fh - 390) / 2).toFixed(1) + 'px');
 }
 window.addEventListener('resize', fitStage);
 window.addEventListener('orientationchange', () => setTimeout(fitStage, 200));
