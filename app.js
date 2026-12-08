@@ -29,23 +29,20 @@ let pendingCard = null;     // ficha leída, esperando que se elija el modo: { k
 let game = null;            // actividad en curso
 
 /* ===================================================================
-   ESCALA DE PANTALLA (diseño 844×390 que llena cualquier pantalla)
+   TAMAÑO DE PANTALLA (sin escalar el texto)
    =================================================================== */
 function fitStage() {
   const w = window.innerWidth;
   const h = window.innerHeight;
-  const portrait = h > w;
-  document.body.classList.toggle('portrait', portrait);
+  // Sin escalar: el texto mantiene su tamaño y, si la ventana es angosta, los elementos se apilan
+  const narrow = w < 844 || h > w;
+  document.body.classList.toggle('portrait', narrow);
+  const fh = Math.max(h, narrow ? 700 : 390);
   const root = document.documentElement.style;
-  root.setProperty('--s', Math.min(w / 844, h / 390).toFixed(4));
-  root.setProperty('--sp', Math.min(w / 390, h / 844).toFixed(4));
-  // Pantallas de juego: el escenario llena la pantalla (mín. 844×390 horizontal, 390×760 vertical)
-  const sf = portrait ? Math.min(w / 390, h / 760) : Math.min(w / 844, h / 390);
-  const fh = h / sf;
-  root.setProperty('--sf', sf.toFixed(4));
-  root.setProperty('--fw', (w / sf).toFixed(1) + 'px');
-  root.setProperty('--fh', fh.toFixed(1) + 'px');
-  root.setProperty('--dy', portrait ? '0px' : ((fh - 390) / 2).toFixed(1) + 'px');
+  root.setProperty('--fw', Math.max(w, 320) + 'px');
+  root.setProperty('--fh', fh + 'px');
+  root.setProperty('--dy', narrow ? '0px' : (fh - 390) / 2 + 'px');
+  root.setProperty('--dx', narrow ? '0px' : (Math.max(w, 844) - 844) / 2 + 'px');
 }
 window.addEventListener('resize', fitStage);
 window.addEventListener('orientationchange', () => setTimeout(fitStage, 200));

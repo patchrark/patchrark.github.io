@@ -20,9 +20,7 @@
   --escenario-sombra: #5E70E0;
   --titulos: 'Fredoka', 'Arial Rounded MT Bold', 'Trebuchet MS', system-ui, sans-serif;
   --texto: 'Nunito', 'Avenir Next', system-ui, -apple-system, sans-serif;
-  --s: 1;   /* escala horizontal (la calcula app.js) */
-  --sp: 1;  /* escala vertical */
-  --sf: 1; --fw: 844px; --fh: 390px; --dy: 0px;  /* pantallas fluidas */
+  --fw: 844px; --fh: 390px; --dx: 0px; --dy: 0px;  /* tamaño de las pantallas de juego (lo calcula app.js) */
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -39,23 +37,19 @@ h1, h2, p { margin: 0; }
 
 /* ------------------------- Pantallas y escenario ------------------------- */
 .screen {
-  position: fixed; inset: 0; overflow: hidden;
+  position: fixed; inset: 0; overflow: auto;
   display: none;
 }
-.screen.active { display: block; }
+.screen.active { display: flex; }
 .screen-blue { background: var(--azul); }
 .screen-room { background: var(--pared); }
 
+/* Sin escalar: el texto mantiene su tamaño; si no cabe, la pantalla se desplaza */
 .stage {
-  position: absolute; left: 50%; top: 50%;
+  position: relative; flex: none; margin: auto;
   width: 844px; height: 390px;
-  transform: translate(-50%, -50%) scale(var(--s));
-  transform-origin: center center;
 }
-.stage-port {
-  width: 390px; height: 844px;
-  transform: translate(-50%, -50%) scale(var(--sp));
-}
+.stage-port { width: 390px; height: 844px; }
 .deco { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
 
 /* Login: horizontal o vertical según el teléfono */
@@ -247,7 +241,7 @@ body.portrait .only-port { display: block; }
 
 /* --------------------------- Ficha completa --------------------------- */
 .done-card {
-  position: absolute; left: 50px; top: calc(74px + var(--dy)); width: 500px; height: 220px; border-radius: 30px;
+  position: absolute; left: calc(50px + var(--dx)); top: calc(74px + var(--dy)); width: 500px; height: 220px; border-radius: 30px;
   background: #FFFFFF; box-shadow: 0 10px 0 var(--escenario-sombra); transform: rotate(-3deg);
   padding: 20px; display: flex; flex-direction: column; gap: 12px; color: var(--noche);
   animation: ganar 0.6s cubic-bezier(.2,1.4,.4,1) both;
@@ -266,7 +260,7 @@ body.portrait .only-port { display: block; }
 .done-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .done-sentence { font-family: var(--titulos); font-weight: 600; font-size: 22px; line-height: 1.1; }
 .done-badge {
-  position: absolute; left: 515px; top: calc(8px + var(--dy)); width: 84px; height: 84px; border-radius: 42px;
+  position: absolute; left: calc(515px + var(--dx)); top: calc(8px + var(--dy)); width: 84px; height: 84px; border-radius: 42px;
   background: var(--menta); border: 6px solid #FFFFFF; transform: rotate(10deg);
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   box-shadow: 0 6px 0 var(--menta-sombra);
@@ -274,7 +268,7 @@ body.portrait .only-port { display: block; }
   animation: sello 0.5s 0.4s cubic-bezier(.2,1.6,.4,1) both;
 }
 @keyframes sello { from { transform: rotate(40deg) scale(0); } to { transform: rotate(10deg) scale(1); } }
-.done-text { position: absolute; left: 600px; top: var(--dy); width: 220px; height: 390px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.done-text { position: absolute; left: calc(600px + var(--dx)); top: var(--dy); width: 220px; height: 390px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
 .done-text h1 { white-space: nowrap; font-family: var(--titulos); font-weight: 600; font-size: 33px; line-height: 1.02; }
 .done-text p { font-size: 16px; font-weight: 700; color: var(--nube); }
 
@@ -429,12 +423,12 @@ body.portrait .only-port { display: block; }
 
 /* =====================================================================
    Responsive: las pantallas de juego ocupan toda la pantalla
-   (app.js calcula --fw/--fh/--sf/--dy) y los iconos se reacomodan.
+   (app.js calcula --fw/--fh/--dy) y los iconos se reacomodan.
    ===================================================================== */
-.stage-fluid { width: var(--fw); height: var(--fh); transform: translate(-50%, -50%) scale(var(--sf)); }
+.stage-fluid { width: var(--fw); height: var(--fh); overflow: hidden; }
 .deco.room { top: var(--dy); }
 
-/* Vertical (teléfono o tablet de pie) */
+/* Angosto (menos de 844 px de ancho) o vertical: los elementos se apilan */
 body.portrait .mode-cards { top: 150px; gap: 28px; }
 body.portrait .ribbon-row { top: 76px !important; }
 body.portrait .ribbon { max-width: calc(100% - 24px); }
