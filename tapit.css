@@ -94,9 +94,9 @@ body.portrait .only-port { display: block; }
 .login-text p { font-size: 17px; line-height: 1.4; color: #E6EBFF; max-width: 290px; }
 .mascot { position: absolute; width: 360px; }
 .mascot > svg { position: absolute; left: 0; top: 0; overflow: visible; }
-#mascota-cara .tapa { animation: guino 5s infinite; transform-box: fill-box; transform-origin: center; }
-#mascota-cara .tapa.t2 { animation-delay: 0.25s; }
-#mascota-cara .tapa.t3 { animation-delay: 0.5s; }
+#mascota-cara .ojo-tapa { animation: guino 5s infinite; transform-box: fill-box; transform-origin: center; }
+#mascota-cara .ojo-tapa.t2 { animation-delay: 0.25s; }
+#mascota-cara .ojo-tapa.t3 { animation-delay: 0.5s; }
 @keyframes guino { 0%, 88%, 100% { transform: translateY(0); } 92% { transform: translateY(-7px); } }
 
 .login-form { position: absolute; left: 70px; width: 220px; display: flex; flex-direction: column; gap: 10px; }
@@ -110,11 +110,23 @@ body.portrait .only-port { display: block; }
 .login-form input::placeholder { color: #B5BEE6; }
 .login-form.tall input { height: 52px; }
 .login-form.tall .btn-navy { height: 56px; }
+/* Login con contraseña: más compacto para que quepan los dos campos */
+.login-form { gap: 6px; }
+.login-form label { margin-top: 2px; }
+.login-form button[type="submit"] { margin-top: 6px; }
+.only-land .login-form input { height: 44px; }
+.only-land .login-form .btn-navy { height: 48px; }
+.pass-wrap { position: relative; }
+.pass-wrap input { padding: 0 40px; }
+.pass-eye { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: none; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.pass-eye[aria-pressed="true"] svg { opacity: 0.45; }
+.login-form input.bad { border-color: #D6472A; }
 .login-error {
   display: none; margin-top: -4px; padding: 6px 8px; border-radius: 10px;
   background: #FFFFFF; color: #D6472A; font-size: 13px; font-weight: 800; text-align: center; line-height: 1.2;
 }
 .login-error.show { display: block; }
+.login-text .login-error { margin-top: 4px; font-size: 15px; padding: 8px 12px; max-width: 290px; text-align: left; }
 
 /* --------------------------------- Espera -------------------------------- */
 .topbar { position: absolute; left: 28px; top: 20px; right: 28px; height: 44px; display: flex; align-items: center; justify-content: space-between; }
