@@ -454,7 +454,8 @@ function familyCode() {
 }
 
 function familyFichas() {
-  return FAMILIAS[familyCode()] || Object.keys(FICHAS);
+  // Familias sin lista propia ven las mismas 8 fichas (Object.keys(FICHAS) repetiría S1/S2, que son L3/L4)
+  return FAMILIAS[familyCode()] || FAMILIAS.FAM1;
 }
 
 function isGameInProgress() {
