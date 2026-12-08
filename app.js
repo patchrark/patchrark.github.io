@@ -281,24 +281,34 @@ function renderFamily() {
   document.getElementById('family-initial').textContent = label.trim().charAt(0).toUpperCase() || 'F';
 }
 
-function setLoginError(msg) {
+function setLoginError(msg, badInput) {
   document.querySelectorAll('.login-error').forEach((el) => {
     el.textContent = msg || '';
     el.classList.toggle('show', Boolean(msg));
+  });
+  document.querySelectorAll('[data-login] input').forEach((el) => {
+    el.classList.toggle('bad', Boolean(badInput) && el.name === badInput.name);
   });
 }
 
 async function handleLoginSubmit(event) {
   event.preventDefault();
   const form = event.currentTarget;
-  const input = form.querySelector('input');
-  const button = form.querySelector('button');
+  const input = form.querySelector('input[name="code"]');
+  const passInput = form.querySelector('input[name="password"]');
+  const button = form.querySelector('button[type="submit"]');
   const code = input.value.trim().toUpperCase();
+  const password = passInput.value;
   getAudioContext(); // desbloquea el audio en iPhone
 
   if (!code) {
-    setLoginError('Escribe tu código de familia.');
+    setLoginError('Escribe tu código de familia.', input);
     input.focus();
+    return;
+  }
+  if (!password) {
+    setLoginError('Escribe tu contraseña.', passInput);
+    passInput.focus();
     return;
   }
   setLoginError('');
@@ -306,13 +316,13 @@ async function handleLoginSubmit(event) {
   const original = button.innerHTML;
   button.textContent = 'Revisando...';
 
-  const result = await verifyFamilyCode(code);
+  const result = await verifyFamilyCode(code, password);
   button.disabled = false;
   button.innerHTML = original;
 
   if (!result.ok) {
-    setLoginError(result.error || 'Ese código no existe.');
-    input.select();
+    setLoginError(result.error || 'Código o contraseña incorrectos.', passInput);
+    passInput.select();
     return;
   }
 
@@ -992,6 +1002,13 @@ window.addEventListener('pagehide', () => {
 function initApp() {
   fitStage();
   document.querySelectorAll('[data-login]').forEach((f) => f.addEventListener('submit', handleLoginSubmit));
+  document.querySelectorAll('.pass-eye').forEach((b) => b.addEventListener('click', () => {
+    const field = b.previousElementSibling;
+    const show = field.type === 'password';
+    field.type = show ? 'text' : 'password';
+    b.setAttribute('aria-pressed', String(show));
+    b.setAttribute('aria-label', show ? 'Ocultar contraseña' : 'Mostrar contraseña');
+  }));
   document.getElementById('btn-logout').addEventListener('click', askLogout);
   document.getElementById('btn-install-close').addEventListener('click', closeInstallHint);
   document.getElementById('btn-mode-back').addEventListener('click', goToSetup);
