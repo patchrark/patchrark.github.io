@@ -25,6 +25,8 @@ let lastDeviceRes = null;
 
 // TAPit sin electrónica: la ficha se elige en la pantalla (cambiar a true si vuelve el lector NFC)
 const USAR_APARATO = false;
+// Modo prueba (presentación): entra con cualquier contraseña. Volver a false para pedir la contraseña real.
+const DEMO_CUALQUIER_CONTRASENA = true;
 let pendingCard = null;     // ficha leída, esperando que se elija el modo: { key, cardUid }
 let game = null;            // actividad en curso
 
@@ -306,7 +308,7 @@ async function handleLoginSubmit(event) {
     input.focus();
     return;
   }
-  if (!password) {
+  if (!password && !DEMO_CUALQUIER_CONTRASENA) {
     setLoginError('Escribe tu contraseña.', passInput);
     passInput.focus();
     return;
@@ -316,7 +318,11 @@ async function handleLoginSubmit(event) {
   const original = button.innerHTML;
   button.textContent = 'Revisando...';
 
-  const result = await verifyFamilyCode(code, password);
+  let result = await verifyFamilyCode(code, password);
+  // Modo prueba: si la contraseña no coincide, entra igual (sin guardar resultados en Supabase)
+  if (!result.ok && DEMO_CUALQUIER_CONTRASENA) {
+    result = { ok: true, family_id: 'prueba-' + code, family_label: 'Familia ' + code, login_session_id: null };
+  }
   button.disabled = false;
   button.innerHTML = original;
 
@@ -334,7 +340,7 @@ async function handleLoginSubmit(event) {
   });
   document.querySelectorAll('[data-login] input').forEach((el) => { el.value = ''; el.blur(); });
   onFamilyReady();
-  if (calmaPendiente(result.family_id)) mostrarCalma();
+  mostrarCalma();   // actividad para calmarse cada vez que se inicia sesión
 }
 
 function askLogout() {
@@ -1017,22 +1023,15 @@ window.addEventListener('pagehide', () => {
 });
 
 /* ===================================================================
-   A CALMARSE: la primera vez que la familia entra en este aparato, el niño
+   A CALMARSE: cada vez que la familia inicia sesión, el niño
    lleva el corazón al punto verde en el laberinto del aparato antes de empezar.
    =================================================================== */
-const CALMA_KEY = 'desstapa_calma_hecha_';   // + family_id
-
-function calmaPendiente(familyId) {
-  try { return localStorage.getItem(CALMA_KEY + familyId) !== '1'; } catch (e) { return false; }
-}
-
 function mostrarCalma() {
   showScreen('calma');
   speak(document.getElementById('calma-texto').textContent);
 }
 
 function calmaListo() {
-  try { localStorage.setItem(CALMA_KEY + currentFamilySession.family_id, '1'); } catch (e) {}
   playNotes([523, 659, 784, 1047]);
   goToSetup();
 }
