@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Desstapa · Fichas para imprimir</title>
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Identidad Desstapa (ícono del monstruo) */
+      --azul: #4C7EE9; --azul-sombra: #365FC0; --celeste: #47A0E9; --amarillo: #FFC531; --amarillo-sombra: #D9A21C;
+      --noche: #1B1F3B; --nube: #EEF3FD; --linea: #D6E0F5; --gris: #5E6685;
+      --titulos: 'Outfit', 'Trebuchet MS', system-ui, sans-serif;
+      --texto: 'Nunito', system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; font-family: var(--texto); color: var(--noche); background: var(--nube); font-size: 18px; }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; border: none; border-radius: 16px; padding: 14px 22px; font-weight: 800; min-height: 56px; }
+    button:disabled { opacity: .45; cursor: default; }
+    .btn-azul { background: var(--azul); color: #fff; box-shadow: 0 4px 0 var(--azul-sombra); }
+    .btn-amarillo { background: var(--amarillo); color: var(--noche); box-shadow: 0 4px 0 var(--amarillo-sombra); }
+    .btn-claro { background: #fff; border: 2px solid var(--linea); }
+    .hide { display: none !important; }
+    h1, h2, h3, p { margin: 0; }
+
+    header { background: var(--azul); color: #fff; padding: 16px 28px; display: flex; align-items: center; gap: 18px; }
+    .logo img { display: block; height: 36px; }
+    header small { font-size: 20px; font-weight: 700; opacity: .9; flex: 1; }
+    header .btn-claro { color: var(--noche); min-height: 48px; padding: 10px 18px; }
+
+    main { max-width: 1280px; margin: 0 auto; padding: 24px 28px 60px; }
+    .card { background: #fff; border-radius: 24px; padding: 24px; box-shadow: 0 4px 18px rgba(30,42,120,.07); }
+    h2 { font-family: var(--titulos); font-weight: 600; font-size: 28px; margin-bottom: 16px; }
+    .paso { display: flex; gap: 12px; align-items: center; font-weight: 800; margin: 0 0 10px; }
+    .paso b { width: 34px; height: 34px; border-radius: 50%; background: var(--amarillo); color: var(--noche); display: grid; place-items: center; flex: none; }
+
+    .crear { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(420px, 1.25fr); gap: 24px; align-items: start; }
+    @media (max-width: 900px) { .crear { grid-template-columns: 1fr; } }
+    .campos > * + .paso { margin-top: 24px; }
+
+    .subir { display: grid; place-items: center; aspect-ratio: 100 / 70; border: 3px dashed var(--celeste); border-radius: 18px;
+      background: var(--nube) center / cover no-repeat; color: var(--azul); font-weight: 800; text-align: center; cursor: pointer; overflow: hidden; }
+    .subir.lleno { border-style: solid; color: transparent; }
+    .subir input { display: none; }
+    .subir svg { display: block; margin: 0 auto 8px; }
+
+    .oracion { display: flex; gap: 10px; }
+    .oracion input { flex: 1; min-width: 0; padding: 14px 16px; border: 2px solid var(--linea); border-radius: 16px; font-size: 20px; font-weight: 700; }
+    .ayuda { color: var(--gris); font-size: 15px; margin-top: 8px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip { min-height: 44px; padding: 8px 16px; border-radius: 999px; background: var(--nube); border: 2px solid var(--azul); color: var(--azul); }
+    .chip.off { border-color: var(--linea); color: var(--gris); background: #fff; text-decoration: line-through; }
+
+    /* Vista previa con las medidas reales: 175 × 126 mm */
+    .ficha { position: relative; width: 100%; aspect-ratio: 175 / 126; background: #fff; border: 1.5px solid #A9B4D3; container-type: inline-size; }
+    .ficha .situacion { position: absolute; left: 21.43%; top: 3.97%; width: 57.14%; height: 55.56%; border: 1.5px solid var(--noche); background: var(--nube) center / cover no-repeat; }
+    .ficha .fila { position: absolute; left: 0; right: 0; bottom: 0; height: 35.71%; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1.5px solid var(--noche); }
+    .ficha .casilla { border-left: 1.5px solid var(--noche); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 1.4cqw 0 1cqw; }
+    .ficha .casilla:first-child { border-left: none; }
+    .ficha .casilla img, .ficha .casilla .vacio { width: 16.5cqw; height: 16.5cqw; object-fit: contain; }
+    .ficha .casilla .vacio { border-radius: 1cqw; background: repeating-linear-gradient(45deg, #F3F5FF 0 6px, #fff 6px 12px); }
+    .ficha .casilla span { font-weight: 800; font-size: 3.4cqw; line-height: 1; }
+    .licencia { color: var(--gris); font-size: 12px; margin-top: 8px; }
+
+    .editar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 14px; }
+    .editar div { display: grid; gap: 6px; }
+    .editar button { min-height: 48px; padding: 6px; font-size: 15px; }
+    .acciones { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+    .acciones button { flex: 1; }
+    .aviso { margin-top: 12px; font-weight: 700; min-height: 24px; }
+    .aviso.error { color: #C0392B; }
+
+    .guardadas-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 36px 0 16px; }
+    .guardadas-top h2 { margin: 0; flex: 1; }
+    .lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+    .item { background: #fff; border-radius: 20px; padding: 12px; border: 3px solid transparent; box-shadow: 0 4px 18px rgba(30,42,120,.07); cursor: pointer; position: relative; }
+    .item.sel { border-color: var(--azul); }
+    .item .marca { position: absolute; top: 18px; left: 18px; width: 36px; height: 36px; border-radius: 50%; background: #fff; border: 3px solid var(--azul); display: grid; place-items: center; color: #fff; font-weight: 800; z-index: 1; }
+    .item.sel .marca { background: var(--azul); }
+    .item p { font-weight: 800; margin-top: 10px; }
+    .item small { color: var(--gris); display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+    .item small button { min-height: 40px; padding: 6px 12px; background: none; color: #C0392B; font-size: 15px; }
+    .vacia { color: var(--gris); padding: 24px 4px; }
+
+    .login { max-width: 420px; margin: 12vh auto; text-align: center; }
+    .login { background: var(--azul); color: #fff; }
+    .login .monstruo { width: 120px; height: 120px; border-radius: 28px; margin: 0 auto 14px; display: block; }
+    .login .logo img { height: 46px; margin: 0 auto; }
+    .login p { color: #fff !important; opacity: .9; }
+    .login input { color: var(--noche); border-color: transparent !important; }
+    .login .btn-amarillo { margin-top: 4px; }
+    .login .aviso.error { color: #fff; }
+    .login p { color: var(--gris); margin: 6px 0 20px; }
+    .login input { width: 100%; margin-bottom: 12px; padding: 14px 16px; border: 2px solid var(--linea); border-radius: 16px; font-size: 18px; }
+    .login button { width: 100%; }
+  </style>
+</head>
+<body>
+  <div id="view-login" class="login card hide">
+    <img class="monstruo" src="icons/icon-512.png" alt="">
+    <div class="logo"><img src="img/desstapa-logo.png" alt="Desstapa"></div>
+    <p>Fichas para imprimir · acceso de la logopeda</p>
+    <form id="login-form">
+      <input id="email" type="email" placeholder="Correo" autocomplete="username" required>
+      <input id="password" type="password" placeholder="Contraseña" autocomplete="current-password" required>
+      <button type="submit" class="btn-amarillo" id="login-btn">Entrar</button>
+      <div class="aviso error" id="login-err"></div>
+    </form>
+  </div>
+
+  <div id="view-app" class="hide">
+    <header>
+      <div class="logo"><img src="img/desstapa-logo.png" alt="Desstapa"></div>
+      <small>Fichas para imprimir</small>
+      <button class="btn-claro" id="btn-salir">Salir</button>
+    </header>
+    <main>
+      <section class="card">
+        <h2>Nueva ficha</h2>
+        <div class="crear">
+          <div class="campos">
+            <div class="paso"><b>1</b>Sube la imagen de la situación</div>
+            <label class="subir" id="subir">
+              <input type="file" id="imagen" accept="image/*">
+              <div><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>Toca para elegir una foto<br><span style="font-weight:600;font-size:15px">Se recorta a 10 × 7 cm</span></div>
+            </label>
+
+            <div class="paso"><b>2</b>Escribe la oración</div>
+            <form class="oracion" id="form-oracion">
+              <input id="oracion" maxlength="200" placeholder="El niño come una manzana" autocomplete="off">
+              <button class="btn-azul" type="submit">Buscar</button>
+            </form>
+            <p class="ayuda">Caben 5 pictogramas. Toca una palabra para quitarla o volver a ponerla.</p>
+            <div class="chips" id="chips"></div>
+          </div>
+
+          <div>
+            <div class="paso"><b>3</b>Revisa la ficha</div>
+            <div class="ficha" id="vista"></div>
+            <p class="licencia">Pictogramas: Sergio Palao. Origen: ARASAAC (arasaac.org). Licencia: CC BY-NC-SA. Propiedad: Gobierno de Aragón (España).</p>
+            <div class="editar" id="editar"></div>
+            <div class="acciones">
+              <button class="btn-amarillo" id="btn-guardar" disabled>Guardar ficha</button>
+            </div>
+            <div class="aviso" id="aviso"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="guardadas-top">
+        <h2>Fichas guardadas</h2>
+        <button class="btn-azul" id="btn-pdf" disabled>Crear PDF</button>
+      </div>
+      <div class="lista" id="lista"></div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+  <script src="supabase-client.js?v=20261211b"></script>
+  <script src="logopeda.js?v=20261211b"></script>
+</body>
+</html>

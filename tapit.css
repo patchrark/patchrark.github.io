@@ -5,7 +5,7 @@
    versión vertical de 390 × 844.
    ===================================================================== */
 :root {
-  --azul: #4965F5;
+  --azul: #4C7EE9;  /* identidad Desstapa */
   --azul-sombra: #2F48C9;
   --noche: #1E2A78;
   --noche-sombra: #0F1650;
@@ -60,6 +60,7 @@ body.portrait .only-port { display: block; }
 /* ------------------------------- Comunes -------------------------------- */
 .logo { font-family: var(--titulos); font-weight: 700; font-size: 30px; letter-spacing: -0.5px; }
 .logo span { color: var(--amarillo); }
+.logo img { display: block; height: 1.1em; width: auto; }
 .logo.small { font-size: 26px; }
 
 .icon-btn {
@@ -94,13 +95,15 @@ body.portrait .only-port { display: block; }
 .login-text p { font-size: 17px; line-height: 1.4; color: #E6EBFF; max-width: 290px; }
 .mascot { position: absolute; width: 360px; }
 .mascot > svg { position: absolute; left: 0; top: 0; overflow: visible; }
-#mascota-cara .ojo-tapa { animation: guino 5s infinite; transform-box: fill-box; transform-origin: center; }
-#mascota-cara .ojo-tapa.t2 { animation-delay: 0.25s; }
-#mascota-cara .ojo-tapa.t3 { animation-delay: 0.5s; }
-@keyframes guino { 0%, 88%, 100% { transform: translateY(0); } 92% { transform: translateY(-7px); } }
+/* Dess parpadea; cuando la familia escribe en el formulario se pone feliz */
+#dess-normal .dess-pupila { animation: parpadeo 5s infinite; transform-box: fill-box; transform-origin: center; }
+.mascot .cara-feliz { display: none; }
+.mascot:focus-within .cara-feliz { display: inline; }
+.mascot:focus-within .cara-normal { display: none; }
+@keyframes parpadeo { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
 
 .login-form { position: absolute; left: 70px; width: 220px; display: flex; flex-direction: column; gap: 10px; }
-.login-form label { font-size: 13px; font-weight: 800; color: #7A5A00; text-align: center; }
+.login-form label { font-size: 13px; font-weight: 800; color: #1B1F3B; text-align: center; }
 .login-form input {
   height: 48px; border: 4px solid var(--noche); border-radius: 16px; background: #FFFFFF;
   font-family: var(--titulos); font-weight: 600; font-size: 22px; color: var(--noche);
