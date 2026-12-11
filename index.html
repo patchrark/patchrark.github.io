@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="tapit.css?v=20261211f">
+  <link rel="stylesheet" href="tapit.css?v=20261211g">
 </head>
 <body data-screen="login">
 
@@ -81,6 +81,25 @@
         <button type="submit" class="btn-navy">¡Entrar! <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFC531" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
       </form>
     </div>
+  </div>
+</section>
+
+<!-- ======================= 1b. A CALMARSE (la primera vez): el niño lo hace en el aparato ======================= -->
+<section class="screen screen-room" id="screen-calma">
+  <div class="calma">
+    <div class="ribbon with-btn"><span id="calma-texto">Lleva el corazón al punto verde</span>
+      <button type="button" class="speak-btn" id="btn-calma-repetir" aria-label="Repetir">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="#FFFFFF"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+      </button>
+    </div>
+    <svg class="calma-dibujo" viewBox="0 0 600 220" aria-hidden="true">
+      <polyline points="60,150 150,60 240,150 330,60 420,150 510,60" fill="none" stroke="#C9CED8" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M60 182 c-8 -8 -34 -22 -34 -42 c0 -13 10 -22 20 -22 c7 0 11 4 14 8 c3 -4 7 -8 14 -8 c10 0 20 9 20 22 c0 20 -26 34 -34 42z" fill="#E5443A" stroke="#B8322A" stroke-width="4"/>
+      <circle cx="510" cy="60" r="30" fill="#5BC04A" stroke="#3E9A32" stroke-width="4"/>
+    </svg>
+    <button type="button" class="btn-yellow" id="btn-calma-listo">¡Listo!
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B1F3B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+    </button>
   </div>
 </section>
 
@@ -284,6 +303,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-client.js?v=20261208p"></script>
 <script src="fichas.js?v=20261203"></script>
-<script src="app.js?v=20261208r"></script>
+<script src="app.js?v=20261211c"></script>
 </body>
 </html>
