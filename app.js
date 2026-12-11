@@ -334,6 +334,7 @@ async function handleLoginSubmit(event) {
   });
   document.querySelectorAll('[data-login] input').forEach((el) => { el.value = ''; el.blur(); });
   onFamilyReady();
+  if (calmaPendiente(result.family_id)) mostrarCalma();
 }
 
 function askLogout() {
@@ -1016,6 +1017,27 @@ window.addEventListener('pagehide', () => {
 });
 
 /* ===================================================================
+   A CALMARSE: la primera vez que la familia entra en este aparato, el niño
+   lleva el corazón al punto verde en el laberinto del aparato antes de empezar.
+   =================================================================== */
+const CALMA_KEY = 'desstapa_calma_hecha_';   // + family_id
+
+function calmaPendiente(familyId) {
+  try { return localStorage.getItem(CALMA_KEY + familyId) !== '1'; } catch (e) { return false; }
+}
+
+function mostrarCalma() {
+  showScreen('calma');
+  speak(document.getElementById('calma-texto').textContent);
+}
+
+function calmaListo() {
+  try { localStorage.setItem(CALMA_KEY + currentFamilySession.family_id, '1'); } catch (e) {}
+  playNotes([523, 659, 784, 1047]);
+  goToSetup();
+}
+
+/* ===================================================================
    INICIO
    =================================================================== */
 function initApp() {
@@ -1041,6 +1063,8 @@ function initApp() {
   document.getElementById('btn-pause').addEventListener('click', askPause);
   document.getElementById('btn-listen').addEventListener('click', () => { if (game) speak(textoCompleto(game.ficha)); });
   document.getElementById('btn-next').addEventListener('click', goToSetup);
+  document.getElementById('btn-calma-repetir').addEventListener('click', () => speak(document.getElementById('calma-texto').textContent));
+  document.getElementById('btn-calma-listo').addEventListener('click', calmaListo);
   document.getElementById('btn-area-back').addEventListener('click', () => elegirArea(null));
 
   const saved = loadFamilySession();
