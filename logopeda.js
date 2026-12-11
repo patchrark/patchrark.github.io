@@ -184,10 +184,10 @@ async function pictoParaPdf(id) {
 }
 
 function dibujarFicha(doc, x, y, imagen, pictos) {
-  doc.setDrawColor(150, 155, 185); doc.setLineWidth(0.3);
+  doc.setDrawColor(169, 180, 211); doc.setLineWidth(0.3);
   doc.rect(x, y, F.w, F.h); // línea de corte
   doc.addImage(imagen, 'JPEG', x + F.img.x, y + F.img.y, F.img.w, F.img.h);
-  doc.setDrawColor(30, 42, 120); doc.setLineWidth(0.5);
+  doc.setDrawColor(27, 31, 59); doc.setLineWidth(0.5);
   doc.rect(x + F.img.x, y + F.img.y, F.img.w, F.img.h);
   const cw = F.w / MAX_PICTOS, top = y + F.h - F.filaH;
   for (let n = 0; n < MAX_PICTOS; n++) {
@@ -196,10 +196,10 @@ function dibujarFicha(doc, x, y, imagen, pictos) {
     const p = pictos[n];
     if (!p) continue;
     if (p.img) doc.addImage(p.img, 'PNG', cx + 3, top + 3, 29, 29);
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(15); doc.setTextColor(30, 42, 120);
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(15); doc.setTextColor(27, 31, 59);
     doc.text(p.palabra, cx + cw / 2, top + F.filaH - 5, { align: 'center', maxWidth: cw - 3 });
   }
-  doc.setFont('helvetica', 'normal'); doc.setFontSize(6.5); doc.setTextColor(110, 115, 150);
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(6.5); doc.setTextColor(94, 102, 133);
   doc.text(LICENCIA, x, y + F.h + 4);
 }
 

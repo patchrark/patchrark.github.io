@@ -60,6 +60,7 @@ body.portrait .only-port { display: block; }
 /* ------------------------------- Comunes -------------------------------- */
 .logo { font-family: var(--titulos); font-weight: 700; font-size: 30px; letter-spacing: -0.5px; }
 .logo span { color: var(--amarillo); }
+.logo img { display: block; height: 1.1em; width: auto; }
 .logo.small { font-size: 26px; }
 
 .icon-btn {

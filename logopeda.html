@@ -6,12 +6,13 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Desstapa · Fichas para imprimir</title>
   <link rel="icon" type="image/png" href="icons/icon-192.png">
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --azul: #4965F5; --noche: #1E2A78; --amarillo: #FFC83D; --menta: #2FCB8E; --coral: #FF7A59;
-      --nube: #EEF1FF; --linea: #D9DEF7; --gris: #6B7199;
-      --titulos: 'Fredoka', 'Trebuchet MS', system-ui, sans-serif;
+      /* Identidad Desstapa (ícono del monstruo) */
+      --azul: #4C7EE9; --azul-sombra: #365FC0; --celeste: #47A0E9; --amarillo: #FFC531; --amarillo-sombra: #D9A21C;
+      --noche: #1B1F3B; --nube: #EEF3FD; --linea: #D6E0F5; --gris: #5E6685;
+      --titulos: 'Outfit', 'Trebuchet MS', system-ui, sans-serif;
       --texto: 'Nunito', system-ui, -apple-system, sans-serif;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -19,15 +20,14 @@
     button, input { font: inherit; color: inherit; }
     button { cursor: pointer; border: none; border-radius: 16px; padding: 14px 22px; font-weight: 800; min-height: 56px; }
     button:disabled { opacity: .45; cursor: default; }
-    .btn-azul { background: var(--azul); color: #fff; box-shadow: 0 4px 0 #2F48C9; }
-    .btn-menta { background: var(--menta); color: #fff; box-shadow: 0 4px 0 #1E9E6C; }
+    .btn-azul { background: var(--azul); color: #fff; box-shadow: 0 4px 0 var(--azul-sombra); }
+    .btn-amarillo { background: var(--amarillo); color: var(--noche); box-shadow: 0 4px 0 var(--amarillo-sombra); }
     .btn-claro { background: #fff; border: 2px solid var(--linea); }
     .hide { display: none !important; }
     h1, h2, h3, p { margin: 0; }
 
     header { background: var(--azul); color: #fff; padding: 16px 28px; display: flex; align-items: center; gap: 18px; }
-    .logo { font-family: var(--titulos); font-weight: 700; font-size: 34px; }
-    .logo span { color: var(--amarillo); }
+    .logo img { display: block; height: 36px; }
     header small { font-size: 20px; font-weight: 700; opacity: .9; flex: 1; }
     header .btn-claro { color: var(--noche); min-height: 48px; padding: 10px 18px; }
 
@@ -35,13 +35,13 @@
     .card { background: #fff; border-radius: 24px; padding: 24px; box-shadow: 0 4px 18px rgba(30,42,120,.07); }
     h2 { font-family: var(--titulos); font-weight: 600; font-size: 28px; margin-bottom: 16px; }
     .paso { display: flex; gap: 12px; align-items: center; font-weight: 800; margin: 0 0 10px; }
-    .paso b { width: 34px; height: 34px; border-radius: 50%; background: var(--amarillo); display: grid; place-items: center; flex: none; }
+    .paso b { width: 34px; height: 34px; border-radius: 50%; background: var(--amarillo); color: var(--noche); display: grid; place-items: center; flex: none; }
 
     .crear { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(420px, 1.25fr); gap: 24px; align-items: start; }
     @media (max-width: 900px) { .crear { grid-template-columns: 1fr; } }
     .campos > * + .paso { margin-top: 24px; }
 
-    .subir { display: grid; place-items: center; aspect-ratio: 100 / 70; border: 3px dashed var(--pared, #8FA0FF); border-radius: 18px;
+    .subir { display: grid; place-items: center; aspect-ratio: 100 / 70; border: 3px dashed var(--celeste); border-radius: 18px;
       background: var(--nube) center / cover no-repeat; color: var(--azul); font-weight: 800; text-align: center; cursor: pointer; overflow: hidden; }
     .subir.lleno { border-style: solid; color: transparent; }
     .subir input { display: none; }
@@ -55,7 +55,7 @@
     .chip.off { border-color: var(--linea); color: var(--gris); background: #fff; text-decoration: line-through; }
 
     /* Vista previa con las medidas reales: 175 × 126 mm */
-    .ficha { position: relative; width: 100%; aspect-ratio: 175 / 126; background: #fff; border: 1.5px solid #9AA2C8; container-type: inline-size; }
+    .ficha { position: relative; width: 100%; aspect-ratio: 175 / 126; background: #fff; border: 1.5px solid #A9B4D3; container-type: inline-size; }
     .ficha .situacion { position: absolute; left: 21.43%; top: 3.97%; width: 57.14%; height: 55.56%; border: 1.5px solid var(--noche); background: var(--nube) center / cover no-repeat; }
     .ficha .fila { position: absolute; left: 0; right: 0; bottom: 0; height: 35.71%; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1.5px solid var(--noche); }
     .ficha .casilla { border-left: 1.5px solid var(--noche); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 1.4cqw 0 1cqw; }
@@ -86,8 +86,13 @@
     .vacia { color: var(--gris); padding: 24px 4px; }
 
     .login { max-width: 420px; margin: 12vh auto; text-align: center; }
-    .login .logo { color: var(--azul); font-size: 48px; }
-    .login .logo span { color: var(--amarillo); }
+    .login { background: var(--azul); color: #fff; }
+    .login .monstruo { width: 120px; height: 120px; border-radius: 28px; margin: 0 auto 14px; display: block; }
+    .login .logo img { height: 46px; margin: 0 auto; }
+    .login p { color: #fff !important; opacity: .9; }
+    .login input { color: var(--noche); border-color: transparent !important; }
+    .login .btn-amarillo { margin-top: 4px; }
+    .login .aviso.error { color: #fff; }
     .login p { color: var(--gris); margin: 6px 0 20px; }
     .login input { width: 100%; margin-bottom: 12px; padding: 14px 16px; border: 2px solid var(--linea); border-radius: 16px; font-size: 18px; }
     .login button { width: 100%; }
@@ -95,19 +100,20 @@
 </head>
 <body>
   <div id="view-login" class="login card hide">
-    <div class="logo">Dess<span>tapa</span></div>
+    <img class="monstruo" src="icons/icon-512.png" alt="">
+    <div class="logo"><img src="img/desstapa-logo.png" alt="Desstapa"></div>
     <p>Fichas para imprimir · acceso de la logopeda</p>
     <form id="login-form">
       <input id="email" type="email" placeholder="Correo" autocomplete="username" required>
       <input id="password" type="password" placeholder="Contraseña" autocomplete="current-password" required>
-      <button type="submit" class="btn-azul" id="login-btn">Entrar</button>
+      <button type="submit" class="btn-amarillo" id="login-btn">Entrar</button>
       <div class="aviso error" id="login-err"></div>
     </form>
   </div>
 
   <div id="view-app" class="hide">
     <header>
-      <div class="logo">Dess<span>tapa</span></div>
+      <div class="logo"><img src="img/desstapa-logo.png" alt="Desstapa"></div>
       <small>Fichas para imprimir</small>
       <button class="btn-claro" id="btn-salir">Salir</button>
     </header>
@@ -137,7 +143,7 @@
             <p class="licencia">Pictogramas: Sergio Palao. Origen: ARASAAC (arasaac.org). Licencia: CC BY-NC-SA. Propiedad: Gobierno de Aragón (España).</p>
             <div class="editar" id="editar"></div>
             <div class="acciones">
-              <button class="btn-menta" id="btn-guardar" disabled>Guardar ficha</button>
+              <button class="btn-amarillo" id="btn-guardar" disabled>Guardar ficha</button>
             </div>
             <div class="aviso" id="aviso"></div>
           </div>
@@ -154,7 +160,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
-  <script src="supabase-client.js?v=20261211"></script>
-  <script src="logopeda.js?v=20261211"></script>
+  <script src="supabase-client.js?v=20261211b"></script>
+  <script src="logopeda.js?v=20261211b"></script>
 </body>
 </html>
