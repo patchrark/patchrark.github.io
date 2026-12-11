@@ -20,6 +20,9 @@ function errorsByType(attempts) {
 }
 
 const REFRESH_MS = 10000;
+// Modo prueba (presentación): entra sin contraseña y muestra DATOS DE EJEMPLO, no los reales de las familias.
+// Volver a false para pedir el correo y la contraseña y ver los datos reales.
+const DEMO_SIN_CONTRASENA = true;
 const TZ = 'America/Lima';
 
 let dashData = null;
@@ -120,7 +123,38 @@ async function handleLogout() {
 // ---------------------------------------------------------------------------
 // Datos
 // ---------------------------------------------------------------------------
+// Datos inventados para la presentación (las fechas se arman respecto de hoy)
+function datosDePrueba() {
+  const hace = (dias, horas = 0) => new Date(Date.now() - (dias * 24 + horas) * 3600000).toISOString();
+  const keys = Object.keys(FICHAS);
+  const families = [{ id: 'f1', name: 'Familia 1', code: 'FAM1' }, { id: 'f2', name: 'Familia 2', code: 'FAM2' }];
+  const devices = [{ id: 'd1', family_id: 'f1', code: 'DESS-01', online: true, last_seen_at: hace(0) }];
+  const sessions = [], attempts = [];
+  [[0, 'f1'], [1, 'f2'], [1, 'f1'], [3, 'f2'], [4, 'f1']].forEach(([dia, fam], n) => {
+    const sid = 's' + n, inicio = hace(dia, 2 + n);
+    sessions.push({ id: sid, family_id: fam, started_at: inicio, last_activity_at: new Date(new Date(inicio).getTime() + (12 + n * 3) * 60000).toISOString() });
+    [0, 1].forEach((m) => {
+      const key = keys[(n * 2 + m) % keys.length];
+      const completa = !(n === 3 && m === 1);
+      attempts.push({
+        id: 'a' + n + m, family_id: fam, session_id: sid, sentence_key: key, sentence_text: fichaTexto(key),
+        mode: m ? 'genero' : 'numero', status: completa ? 'completed' : 'abandoned',
+        started_at: inicio, completed_at: completa ? inicio : null, duration_seconds: completa ? 90 + n * 20 : null,
+        errors: [1, 2, 3].map((part) => ({ part, error_type: part === 3 ? 'absurdo' : (m ? 'genero' : 'numero'), errors: (n + part + m) % 3 === 0 ? 1 : 0 }))
+      });
+    });
+  });
+  const events = [{ family_id: 'f1', device_id: 'd1', type: 'card_read', card_uid: '04:A1:B2:C3', created_at: hace(0, 2) }, { family_id: 'f1', device_id: 'd1', type: 'boot', created_at: hace(0, 3) }];
+  const cards = [{ uid: '04:A1:B2:C3', sentence_key: keys[0], role: 'activity', label: 'Ficha 1', first_seen_at: hace(5) }];
+  return { ok: true, families, devices, sessions, attempts, events, cards };
+}
+
 async function loadData() {
+  if (DEMO_SIN_CONTRASENA) {
+    dashData = datosDePrueba();
+    $('live').innerHTML = '<span class="dot" style="background:#f97316"></span>Modo prueba · datos de ejemplo';
+    return render();
+  }
   const client = getSupabaseClient();
   if (!client) return;
   const { data, error } = await client.rpc('admin_get_data', { p_days: Number($('days').value) });
@@ -340,6 +374,7 @@ async function saveCard(uid) {
   const lbl = document.querySelector(`.card-label[data-uid="${uid}"]`);
   const value = sel ? sel.value : '';
   const isConfig = value === 'CONFIG';
+  if (DEMO_SIN_CONTRASENA) return alert('Modo prueba: los cambios no se guardan.');
   const client = getSupabaseClient();
   const { data, error } = await client.rpc('admin_assign_card', {
     p_card_uid: uid,
@@ -360,6 +395,7 @@ async function saveCard(uid) {
 
 async function sendWifiReset(deviceId, code) {
   if (!confirm(`¿Reconfigurar el WiFi de ${code}?\n\nEl aparato borrará su WiFi y abrirá la red "TAPit-Configurar". Solo funciona si ahora está conectado.`)) return;
+  if (DEMO_SIN_CONTRASENA) return alert('Modo prueba: no se envía ninguna orden al aparato.');
   const client = getSupabaseClient();
   const { data, error } = await client.rpc('admin_send_command', { p_device_id: deviceId, p_command: 'wifi_reset', p_arg: null });
   alert(error || !data || data.ok !== true ? 'No se pudo enviar la orden.' : 'Orden enviada. El aparato la recibirá en menos de 20 segundos.');
@@ -400,6 +436,7 @@ async function init() {
   $('btn-logout').addEventListener('click', handleLogout);
   $('btn-csv').addEventListener('click', downloadCsv);
   $('days').addEventListener('change', loadData);
+  if (DEMO_SIN_CONTRASENA) { $('btn-logout').hidden = true; return startDashboard(); }
 
   const client = getSupabaseClient();
   if (!client) return showLogin('No se pudo cargar Supabase. Revisa tu conexión.');
