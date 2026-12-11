@@ -6,6 +6,10 @@
  */
 
 const BUCKET = 'fichas';
+// Modo prueba (presentación): entra sin contraseña y las fichas se guardan solo en este navegador.
+// Volver a false para pedir el correo y la contraseña y guardar en Supabase.
+const DEMO_SIN_CONTRASENA = true;
+const DEMO_KEY = 'desstapa_fichas_prueba';
 const MAX_PICTOS = 5;
 const LICENCIA = 'Pictogramas: Sergio Palao. Origen: ARASAAC (arasaac.org). Licencia: CC BY-NC-SA. Propiedad: Gobierno de Aragón (España).';
 const ARASAAC_API = 'https://api.arasaac.org/api/pictograms/es/';
@@ -106,10 +110,21 @@ function pintar() {
 // ---------------------------------------------------------------------------
 // Supabase: guardar, listar, borrar
 // ---------------------------------------------------------------------------
+function demoLeer() {
+  try { return JSON.parse(localStorage.getItem(DEMO_KEY) || '[]'); } catch (e) { return []; }
+}
+
 async function guardar() {
   const client = getSupabaseClient();
   $('btn-guardar').disabled = true;
   aviso('Guardando...');
+  if (DEMO_SIN_CONTRASENA) {
+    const ficha = { id: String(Date.now()), oracion: $('oracion').value.trim(), pictos: pictosDe(activas()),
+      url: await aDataUrl(nueva.imagenUrl), created_at: new Date().toISOString() };
+    try { localStorage.setItem(DEMO_KEY, JSON.stringify([ficha, ...demoLeer()])); }
+    catch (e) { pintar(); return aviso('Ya no caben más fichas en este navegador. Borra alguna.', true); }
+    return fichaGuardada(ficha.id);
+  }
   const ruta = (crypto.randomUUID ? crypto.randomUUID() : Date.now()) + '.jpg';
   const up = await client.storage.from(BUCKET).upload(ruta, nueva.imagen, { contentType: 'image/jpeg' });
   if (up.error) { console.warn(up.error); pintar(); return aviso('No se pudo subir la imagen. Revisa la conexión.', true); }
@@ -117,7 +132,11 @@ async function guardar() {
     .insert({ oracion: $('oracion').value.trim(), imagen_path: ruta, pictos: pictosDe(activas()) })
     .select().single();
   if (error) { console.warn(error); pintar(); return aviso('No se pudo guardar la ficha.', true); }
-  elegidas.add(data.id);
+  fichaGuardada(data.id);
+}
+
+function fichaGuardada(id) {
+  elegidas.add(id);
   nueva.imagen = null; nueva.imagenUrl = ''; nueva.palabras = [];
   $('oracion').value = ''; $('subir').style.backgroundImage = ''; $('subir').classList.remove('lleno');
   pintar();
@@ -126,6 +145,7 @@ async function guardar() {
 }
 
 async function cargar() {
+  if (DEMO_SIN_CONTRASENA) { guardadas = demoLeer(); return pintarLista(); }
   const client = getSupabaseClient();
   const { data, error } = await client.from('fichas_imprimibles').select('*').order('created_at', { ascending: false });
   if (error) { console.warn(error); $('lista').innerHTML = '<p class="vacia">No se pudieron cargar las fichas.</p>'; return; }
@@ -155,6 +175,11 @@ function pintarLista() {
 async function borrar(id) {
   const f = guardadas.find((x) => x.id === id);
   if (!f || !confirm(`¿Borrar la ficha "${f.oracion}"?`)) return;
+  if (DEMO_SIN_CONTRASENA) {
+    localStorage.setItem(DEMO_KEY, JSON.stringify(demoLeer().filter((x) => x.id !== id)));
+    elegidas.delete(id);
+    return cargar();
+  }
   const client = getSupabaseClient();
   const { error } = await client.from('fichas_imprimibles').delete().eq('id', id);
   if (error) return alert('No se pudo borrar.');
@@ -292,6 +317,7 @@ async function init() {
     pintarLista();
   });
 
+  if (DEMO_SIN_CONTRASENA) { $('btn-salir').hidden = true; return mostrar(true); }
   const client = getSupabaseClient();
   if (!client) return mostrar(false, 'No se pudo cargar Supabase. Revisa tu conexión.');
   const { data } = await client.auth.getSession();
