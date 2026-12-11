@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="tapit.css?v=20261211">
+  <link rel="stylesheet" href="tapit.css?v=20261211e">
 </head>
 <body data-screen="login">
 
@@ -38,7 +38,7 @@
       <div class="login-error" role="alert"></div>
     </div>
     <div class="mascot" style="left:430px;top:6px;">
-      <svg width="360" height="362" aria-hidden="true"><use href="#mascota-land"/></svg>
+      <svg width="360" height="362" aria-hidden="true"><use href="#mascota-land"/><use class="cara-normal" href="#dess-normal"/><use class="cara-feliz" href="#dess-feliz"/></svg>
       <form class="login-form" data-login style="top:166px;">
         <label>Código de familia</label>
         <input type="text" name="code" autocomplete="username" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="FAM1" aria-label="Código de familia">
@@ -68,7 +68,7 @@
       <p>Escribe tu código y tu contraseña para empezar a jugar con las fichas.</p>
     </div>
     <div class="mascot" style="left:15px;top:300px;">
-      <svg width="360" height="490" aria-hidden="true"><use href="#mascota-port"/></svg>
+      <svg width="360" height="490" aria-hidden="true"><use href="#mascota-port"/><use class="cara-normal" href="#dess-normal"/><use class="cara-feliz" href="#dess-feliz"/></svg>
       <form class="login-form tall" data-login style="top:184px;">
         <label>Código de familia</label>
         <input type="text" name="code" autocomplete="username" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="FAM1" aria-label="Código de familia">
@@ -243,35 +243,40 @@
 
 <canvas id="confetti-canvas"></canvas>
 
-<!-- Dibujo de la mascota (se reutiliza en horizontal y vertical) -->
+<!-- Dibujo de la mascota Dess (se reutiliza en horizontal y vertical) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <g id="mascota-cara">
-      <rect x="96" y="24" width="168" height="36" rx="18" fill="#1E2A78"/>
-      <rect class="ojo-tapa t1" x="114" y="34" width="38" height="14" rx="7" fill="#FF7A59"/>
-      <rect class="ojo-tapa t2" x="161" y="34" width="38" height="14" rx="7" fill="#FF7A59"/>
-      <rect class="ojo-tapa t3" x="208" y="34" width="38" height="14" rx="7" fill="#FF7A59"/>
-      <circle cx="140" cy="112" r="24" fill="#FFFFFF"/>
-      <circle cx="220" cy="112" r="24" fill="#FFFFFF"/>
-      <circle cx="146" cy="116" r="10" fill="#1E2A78"/>
-      <circle cx="226" cy="116" r="10" fill="#1E2A78"/>
-      <circle cx="150" cy="111" r="3.5" fill="#FFFFFF"/>
-      <circle cx="230" cy="111" r="3.5" fill="#FFFFFF"/>
-      <ellipse cx="104" cy="148" rx="14" ry="9" fill="#FF7A59" opacity="0.55"/>
-      <ellipse cx="256" cy="148" rx="14" ry="9" fill="#FF7A59" opacity="0.55"/>
-      <path d="M160 150 q20 16 40 0" fill="none" stroke="#1E2A78" stroke-width="6" stroke-linecap="round"/>
+    <!-- Dess, el monstruo de Desstapa -->
+    <g id="dess-normal">
+      <path d="M112 84 q16 -16 34 -2" fill="none" stroke="#1B1F3B" stroke-width="7" stroke-linecap="round"/>
+      <path d="M214 82 q18 -14 34 2" fill="none" stroke="#1B1F3B" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="130" cy="112" r="20" fill="#FFFFFF"/><circle cx="230" cy="112" r="20" fill="#FFFFFF"/>
+      <g class="dess-pupila"><circle cx="130" cy="112" r="14" fill="#1B1F3B"/><circle cx="230" cy="112" r="14" fill="#1B1F3B"/></g>
+      <path d="M172 132 q8 -6 16 0" fill="none" stroke="#FFC531" stroke-width="7" stroke-linecap="round"/>
+      <rect x="98" y="142" width="164" height="9" rx="4.5" fill="#1B1F3B"/>
+      <rect x="112" y="150" width="11" height="11" rx="3" fill="#FFFFFF"/><rect x="237" y="150" width="11" height="11" rx="3" fill="#FFFFFF"/>
+    </g>
+    <g id="dess-feliz">
+      <path d="M112 84 q16 -16 34 -2" fill="none" stroke="#1B1F3B" stroke-width="7" stroke-linecap="round"/>
+      <path d="M214 82 q18 -14 34 2" fill="none" stroke="#1B1F3B" stroke-width="7" stroke-linecap="round"/>
+      <path d="M112 118 q18 -22 36 0 M212 118 q18 -22 36 0" fill="none" stroke="#1B1F3B" stroke-width="8" stroke-linecap="round"/>
+      <path d="M172 132 q8 -6 16 0" fill="none" stroke="#FFC531" stroke-width="7" stroke-linecap="round"/>
+      <path d="M98 140 q82 30 164 0" fill="none" stroke="#1B1F3B" stroke-width="9" stroke-linecap="round"/>
+      <rect x="114" y="146" width="11" height="11" rx="3" fill="#FFFFFF"/><rect x="235" y="146" width="11" height="11" rx="3" fill="#FFFFFF"/>
     </g>
     <g id="mascota-land">
-      <rect x="34" y="46" width="292" height="330" rx="70" fill="#FFC83D" stroke="#F2B21F" stroke-width="6"/>
-      <use href="#mascota-cara"/>
-      <ellipse cx="38" cy="268" rx="30" ry="22" fill="#FFC83D" stroke="#F2B21F" stroke-width="6"/>
-      <ellipse cx="322" cy="268" rx="30" ry="22" fill="#FFC83D" stroke="#F2B21F" stroke-width="6"/>
+      <path d="M70 92 C40 72 22 36 24 4 C44 30 80 44 120 54 L120 92 Z" fill="#FFC531"/>
+      <path d="M290 92 C320 72 338 36 336 4 C316 30 280 44 240 54 L240 92 Z" fill="#FFC531"/>
+      <rect x="34" y="46" width="292" height="330" rx="46" fill="#47A0E9"/>
+      <rect x="74" y="362" width="44" height="30" rx="10" fill="#47A0E9"/>
+      <rect x="242" y="362" width="44" height="30" rx="10" fill="#47A0E9"/>
     </g>
     <g id="mascota-port">
-      <rect x="34" y="46" width="292" height="440" rx="70" fill="#FFC83D" stroke="#F2B21F" stroke-width="6"/>
-      <use href="#mascota-cara"/>
-      <ellipse cx="38" cy="300" rx="30" ry="22" fill="#FFC83D" stroke="#F2B21F" stroke-width="6"/>
-      <ellipse cx="322" cy="300" rx="30" ry="22" fill="#FFC83D" stroke="#F2B21F" stroke-width="6"/>
+      <path d="M70 92 C40 72 22 36 24 4 C44 30 80 44 120 54 L120 92 Z" fill="#FFC531"/>
+      <path d="M290 92 C320 72 338 36 336 4 C316 30 280 44 240 54 L240 92 Z" fill="#FFC531"/>
+      <rect x="34" y="46" width="292" height="440" rx="46" fill="#47A0E9"/>
+      <rect x="74" y="472" width="44" height="30" rx="10" fill="#47A0E9"/>
+      <rect x="242" y="472" width="44" height="30" rx="10" fill="#47A0E9"/>
     </g>
   </defs>
 </svg>
