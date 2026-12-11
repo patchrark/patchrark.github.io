@@ -281,7 +281,7 @@ function renderSessions(d, famName) {
 
 function renderCards(d) {
   if (!d.cards.length) {
-    $('cards').innerHTML = '<tr><td class="empty">Aún no se ha leído ninguna ficha. Acerca cada ficha a un TAPit conectado y aparecerá aquí.</td></tr>';
+    $('cards').innerHTML = '<tr><td class="empty">Aún no se ha leído ninguna ficha. Acerca cada ficha a un Desstapa conectado y aparecerá aquí.</td></tr>';
     return;
   }
   const opts = (c) => {

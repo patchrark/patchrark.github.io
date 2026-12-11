@@ -1,6 +1,6 @@
 {
-  "name": "TAPit",
-  "short_name": "TAPit",
+  "name": "Desstapa",
+  "short_name": "Desstapa",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

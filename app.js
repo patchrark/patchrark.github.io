@@ -7,7 +7,7 @@
    las órdenes start / open n / finish.
    ===================================================================== */
 
-const APP_NAME = 'TAPit';
+const APP_NAME = 'Desstapa';
 const SESSION_STORAGE_KEY = 'arasaac_family_session';     // { family_id, family_label, login_session_id }
 const APP_SESSION_STORAGE_KEY = 'tapit_app_session';      // { id, familyId, lastActivityMs }
 const PICTO_CACHE_KEY = 'tapit_pictos_v1';
@@ -554,7 +554,7 @@ function renderFichaCards() {
 
 function showFichaPicker() {
   const keys = familyFichas();
-  const html = '<p>Elige la misma ficha que pusiste en TAPit.</p><div class="ficha-grid">' +
+  const html = '<p>Elige la misma ficha que pusiste en Desstapa.</p><div class="ficha-grid">' +
     keys.map((k) => '<button type="button" data-k="' + k + '"><b>' + k + '</b><small></small></button>').join('') + '</div>';
   openModal({ title: 'Problemas de conexión', html, wide: true, actions: [{ label: 'Cerrar', style: 'soft' }] });
   document.querySelectorAll('.ficha-grid button').forEach((b) => {
@@ -568,9 +568,9 @@ function renderDeviceStatus(res) {
   const pill = document.getElementById('device-status');
   const label = document.getElementById('device-status-label');
   let state = 'offline'; let text;
-  if (res && res.has_device === false) text = 'Sin TAPit asignado';
-  else if (res && res.online) { state = 'online'; text = 'TAPit conectado'; }
-  else if (res) text = 'TAPit sin conexión';
+  if (res && res.has_device === false) text = 'Sin Desstapa asignado';
+  else if (res && res.online) { state = 'online'; text = 'Desstapa conectado'; }
+  else if (res) text = 'Desstapa sin conexión';
   else text = 'Sin internet en el teléfono';
   pill.dataset.state = state;
   label.textContent = text;
